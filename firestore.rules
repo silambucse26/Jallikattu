@@ -1,0 +1,50 @@
+rules_version = '2';
+// Kaalai: Run Free. Players sign in anonymously and may only write their own documents.
+// Admins are Google accounts listed in the "admins" collection (document id = email in lower case).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));
+    }
+    function own(uid) { return signedIn() && request.auth.uid == uid; }
+    function smallMap(field, maxKeys) {
+      return request.resource.data[field] is map && request.resource.data[field].size() <= maxKeys;
+    }
+
+    // Leaderboard: one document per player, a map of that player's best run per bull.
+    match /board/{uid} {
+      allow read: if true;
+      allow create, update: if (own(uid) && request.resource.data.keys().hasOnly(['bulls']) && smallMap('bulls', 30)) || isAdmin();
+      allow delete: if own(uid) || isAdmin();
+    }
+    // Usage stats: counts only, one document per player. Each player reads only their own; admins read all.
+    match /stats/{uid} {
+      allow read: if own(uid) || isAdmin();
+      allow create, update: if own(uid) || isAdmin();
+      allow delete: if isAdmin();
+    }
+    // Voucher claims: contact details. The player and admins can read them.
+    match /claims/{uid} {
+      allow read: if own(uid) || isAdmin();
+      allow create, update: if (own(uid) && request.resource.data.keys().hasOnly(['name','contact','city','bull','pts','rank','d'])
+                                 && request.resource.data.contact is string && request.resource.data.contact.size() <= 60) || isAdmin();
+      allow delete: if own(uid) || isAdmin();
+    }
+    // Prize settings: everyone reads, admins write.
+    match /config/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // Admin-only notes (voucher status).
+    match /admin/{id} {
+      allow read, write: if isAdmin();
+    }
+    // The admin list itself is managed in the Firebase console.
+    match /admins/{email} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+  }
+}
