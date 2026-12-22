@@ -1,4 +1,4 @@
-# Kaalai: Run Free on your own website
+# Kaalai: Run on your own website
 
 This folder is the whole game, ready to upload. It contains:
 
@@ -45,7 +45,7 @@ To host somewhere else instead of Firebase Hosting, upload `index.html`, `admin.
 
 ## Things to know before running a prize contest
 
-- **Check winners before paying.** Scores are worked out in the player's browser, so a determined person could send a fake score. The rules stop players from touching anyone else's entries, but not from inflating their own. Look at the top runs (600 m is the full course, and even at full charge the bull needs at least about 26 seconds to cover it, so a faster escape is fake) and remove anything that looks wrong. If cheating becomes a problem, Firebase App Check (*Build > App Check*) makes fake requests harder.
+- **Check winners before paying.** Scores are worked out in the player's browser, so a determined person could send a fake score. The rules stop players from touching anyone else's entries, but not from inflating their own. Look at the top runs (1000 m is the full course, and even at full charge the bull needs at least about 43 seconds to cover it, so a faster escape is fake) and remove anything that looks wrong. If cheating becomes a problem, Firebase App Check (*Build > App Check*) makes fake requests harder.
 - **Contest rules and law.** Cash-value prizes can carry legal and tax obligations in India (and elsewhere). Have someone confirm the contest terms, who can enter, and how winners are picked before you announce it. The rules text in *Prize settings* is where players read them.
 - **Contact details.** Only admins can read claims. Delete them once vouchers are sent (Firestore console, `claims` collection).
 - **Free limits.** Firebase's free Spark plan covers about 50,000 reads and 20,000 writes a day, which is plenty for thousands of players. Each finished run costs about four writes.
@@ -62,3 +62,10 @@ To host somewhere else instead of Firebase Hosting, upload `index.html`, `admin.
 | `admins` | admin | marks a Google account as admin | admins (edit only in the console) |
 
 Bull photos never leave the player's device.
+
+
+## Announcer voice files
+
+`intro.mp3` (opening announcement on the start screen) and the `vo/` folder (one clip per in-game moment, listed in `vo/list.json`) must be uploaded next to index.html. To replace a line, upload a new mp3 with the same name. Without them the game falls back to the device's Tamil voice.
+
+The in-game lines use the Piper "Tamil Rasa Male" voice (CC BY 4.0, AI4Bharat Rasa dataset): https://huggingface.co/tinisoft/piper-ta_IN-rasa_male-medium

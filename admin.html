@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaalai admin dashboard</title>
-<meta name="claude:search" content="Admin dashboard for the Kaalai: Run Free bull game. Shows player numbers, runs, wins, play time, daily activity, breed popularity and devices, the full bull leaderboard with moderation, gift voucher prize settings and winners' voucher claims. Green and navy Chimertech styling.">
+<meta name="claude:search" content="Admin dashboard for the Kaalai: Run bull game. Shows player numbers, runs, wins, play time, daily activity, breed popularity and devices, the full bull leaderboard with moderation, gift voucher prize settings and winners' voucher claims. Green and navy Chimertech styling.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@ let DB=null,demo=false,PRIZE=Object.assign({},PRIZE_DEF),BOARD=[],STATS=null,CLA
 const money=n=>PRIZE.cur+Number(n).toLocaleString('en-IN');
 const voucher=i=>i<PRIZE.amounts.length?PRIZE.amounts[i]:0;
 function cleanPrize(v){if(!v)return Object.assign({},PRIZE_DEF);const a=Array.isArray(v.amounts)?v.amounts.map(x=>Math.round(+x)||0).filter(x=>x>0).slice(0,10):[];return {title:clip(v.title,60)||PRIZE_DEF.title,cur:clip(v.cur,4)||'₹',amounts:a.length?a:PRIZE_DEF.amounts,close:/^\d{4}-\d{2}-\d{2}$/.test(v.close)?v.close:PRIZE_DEF.close,rules:clip(v.rules,400)};}
-function cleanRow(r){if(!r||typeof r!=='object')return null;const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0));const o={bull:clip(r.bull,24),owner:clip(r.owner,30),village:clip(r.village,30),breed:clip(r.breed,20),pts:n(r.pts,99999),m:n(r.m,600),tm:n(r.tm,999),win:r.win===true,d:n(r.d,9e15)};return o.bull?o:null;}
+function cleanRow(r){if(!r||typeof r!=='object')return null;const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0));const o={bull:clip(r.bull,24),owner:clip(r.owner,30),village:clip(r.village,30),breed:clip(r.breed,20),pts:n(r.pts,99999),m:n(r.m,1000),tm:n(r.tm,999),win:r.win===true,d:n(r.d,9e15)};return o.bull?o:null;}
 function flatten(docs){const rows=[];docs.forEach(d=>{const bs=(d.data()||{}).bulls;if(bs&&typeof bs==='object')for(const k in bs){const r=cleanRow(bs[k]);if(r){r.doc=d.id;r.key=k;rows.push(r);}}});return rows;}
 function ranked(){return BOARD.slice().sort((a,b)=>b.pts-a.pts||b.m-a.m);}
 function dayKey(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
