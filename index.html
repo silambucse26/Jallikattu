@@ -130,8 +130,6 @@ body.cine .lb{height:11vh}
 #rank{margin:8px 0;padding:8px 12px;border-radius:12px;background:#0b2a6f;color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}#rank b{font-size:22px;color:#ffc928}#rank span{font-size:14px}#rank:empty{display:none}
 @media (max-width:640px){#blist .bst{display:none}#blist li{grid-template-columns:28px 14px minmax(0,1fr) auto}}
 .musrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.mus{font:700 13px "Baloo 2","Noto Sans Tamil",system-ui;background:#f3f6f2;border:2px solid #dfe7df;border-radius:10px;padding:4px 12px;min-height:44px;color:#333}.mus[aria-pressed=true]{border-color:var(--g);background:#e6f4e9;color:var(--g)}#mname{font-size:12px;color:#555;align-self:center}
-.prizestrip{margin:8px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#0b2a6f,#13883b);color:#fff}.prizestrip>b{display:block;font-size:16px;color:#ffc928}
-.pzrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin:6px 0 4px}.pzrow span{background:rgba(255,255,255,.12);border-radius:10px;padding:4px 8px;text-align:center}.pzrow small{display:block;font-size:11px;opacity:.85}.pzrow strong{font-size:18px}.pzt{font-size:12px;opacity:.9}
 #blist .vb{color:#b07a00!important;font-weight:700}
 #claimbox{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff4cc;border:2px solid #ffc928}#claimbox b{display:block;color:var(--n);font-size:16px}#claimbox span{display:block;font-size:13px;margin:2px 0 8px}
 .cfl{display:flex;flex-direction:column;gap:2px;font:700 13px "Baloo 2","Noto Sans Tamil",system-ui;color:var(--n)}.cfl input[type=text]{font:500 16px "Baloo 2","Noto Sans Tamil",system-ui;padding:8px 10px;border:2px solid #dfe7df;border-radius:10px;min-height:44px}
@@ -254,7 +252,6 @@ html[lang=ta] #start h1{font-size:clamp(26px,5.4vw,38px);line-height:1.25}html[l
     <div class="logo"><img class="clogo" alt="Chimertech Private Limited"><div class="ctag">presents</div></div>
     <h1>Kaalai: <span>Run</span></h1>
     <p class="tagl">You are the bull. Shake off the tamers and run 1000 m to freedom.</p>
-    <div class="prizestrip" id="prizestrip"></div>
     <div class="step"><i>1</i><span>Choose your bull</span></div>
     <div class="breeds" id="breeds"></div>
     <div class="lab lab2"><span>Your own bulls</span></div>
@@ -336,7 +333,6 @@ html[lang=ta] #start h1{font-size:clamp(26px,5.4vw,38px);line-height:1.25}html[l
     <ol id="blist"></ol>
     <div class="pnrow"><label for="pname">Your name (for the four stock breeds)</label></div>
     <div class="pnrow" style="margin:4px 0 10px"><input id="pname" maxlength="30" autocomplete="off" placeholder="Guest"></div>
-    <p class="sub" id="bprize" style="font-size:12px;margin:0 0 4px"></p>
     <p class="sub" style="font-size:12px;margin:0 0 8px">Points: 1 per metre, bonuses for every tamer you beat and prize coin you pick up, minus points each time a tamer grabs you, and 500 plus a speed bonus for breaking free.</p>
     <button class="play" id="bclose" style="position:static">Close</button>
   </div>
@@ -1188,16 +1184,15 @@ const TUT=()=>coarse?[
  {t:'Charge',p:'Hold Charge to run faster and knock over tamers standing in front of you. It uses stamina, and green Chimertech blocks refill it.',a:'<div class="road"></div><div class="keys"><span class="tbtn press">Charge</span></div><div class="man fly" style="left:47%;bottom:80px">🏃</div><div class="bull charge">🐂</div><div class="bar"><i></i></div>'},
  {t:'Shake them off',p:'When a tamer grabs your hump, tap Shake as fast as you can until the red ring empties. Shake also hits tamers next to or behind you.',a:'<div class="ring"></div><div class="keys" style="top:auto;bottom:10px"><span class="tbtn y press" style="width:64px;height:64px;font-size:15px">Shake</span></div><div class="bull" style="bottom:60px">🐂</div><div class="man fly" style="left:56%;bottom:86px">🤸</div>'},
  {t:'Jump',p:'Tap Jump, or swipe up, to leap over hay bales. Running into one slows you down and costs points.',a:'<div class="road"></div><div class="keys"><span class="tbtn press">Jump</span></div><div class="hay"></div><div class="bull hop">🐂</div>'},
- {t:'Points and prizes',p:'Earn points for every metre, every tamer you beat and every prize coin. You lose points each time you are grabbed. The top bulls on the leaderboard win Chimertech vouchers!',a:'<div class="pts p">+40</div><div class="pts m">−20</div><div class="bull" style="bottom:30px">🐂</div><div class="gate" style="top:14px">🎁 ₹10,000 · ₹5,000 · ₹1,000</div>'}]:[
+ {t:'Points and prizes',p:'Earn points for every metre, every tamer you beat and every prize coin. You lose points each time you are grabbed.',a:'<div class="pts p">+40</div><div class="pts m">−20</div><div class="bull" style="bottom:30px">🐂</div><div class="gate" style="top:14px">🏆 TOP BULL</div>'}]:[
  {t:'You are the bull',p:'Run 1000 m down the arena and burst through the Freedom gate. Tamers will rush at you from every side.',a:'<div class="road"></div><div class="gate">FREEDOM</div><div class="bull walk">🐂</div><div class="man" style="left:18%">🏃</div><div class="man" style="right:18%">🏃</div>'},
  {t:'Steer',p:'Use the ← → arrow keys, or A and D, to swerve around tamers.',a:'<div class="road"></div><div class="keys"><kbd class="press">←</kbd><kbd>→</kbd></div><div class="bull dodge" style="left:50%">🐂</div><div class="man" style="left:46%;bottom:70px;font-size:28px">🏃</div>'},
  {t:'Charge',p:'Hold W or ↑ to run faster and knock over tamers standing in front of you. It uses stamina, and green Chimertech blocks refill it.',a:'<div class="road"></div><div class="keys"><kbd class="press">W</kbd><kbd>↑</kbd></div><div class="man fly" style="left:47%;bottom:80px">🏃</div><div class="bull charge">🐂</div><div class="bar"><i></i></div>'},
  {t:'Shake them off',p:'When a tamer grabs your hump, mash Space as fast as you can until the red ring empties. Space also hits tamers next to or behind you.',a:'<div class="ring"></div><div class="keys" style="top:auto;bottom:12px"><kbd class="press" style="min-width:160px">SPACE</kbd></div><div class="bull" style="bottom:64px">🐂</div><div class="man fly" style="left:56%;bottom:90px">🤸</div>'},
  {t:'Jump',p:'Press F to leap over hay bales. Running into one slows you down and costs points.',a:'<div class="road"></div><div class="keys"><kbd class="press">F</kbd></div><div class="hay"></div><div class="bull hop">🐂</div>'},
- {t:'Points and prizes',p:'Earn points for every metre, every tamer you beat and every prize coin. You lose points each time you are grabbed. The top bulls on the leaderboard win Chimertech vouchers!',a:'<div class="pts p">+40</div><div class="pts m">−20</div><div class="bull" style="bottom:30px">🐂</div><div class="gate" style="top:14px">🎁 ₹10,000 · ₹5,000 · ₹1,000</div>'}];
+ {t:'Points and prizes',p:'Earn points for every metre, every tamer you beat and every prize coin. You lose points each time you are grabbed.',a:'<div class="pts p">+40</div><div class="pts m">−20</div><div class="bull" style="bottom:30px">🐂</div><div class="gate" style="top:14px">🏆 TOP BULL</div>'}];
 let tutI=0,tutThen=null;
 function tutShow(){const L=TUT(),st=L[tutI];$('tutArt').innerHTML=st.a;$('tutStep').textContent=`Step ${tutI+1} of ${L.length}`;$('tutT').textContent=st.t;$('tutP').textContent=st.p;
-  if(tutI===L.length-1&&typeof PRIZE!=='undefined'){const g=$('tutArt').querySelector('.gate');if(g)g.textContent='🎁 '+PRIZE.amounts.slice(0,3).map(money).join(' · ');}
   $('tutDots').innerHTML=L.map((_,i)=>`<i class="${i===tutI?'on':''}"></i>`).join('');$('tutBack').style.visibility=tutI?'visible':'hidden';$('tutNext').textContent=tutI===L.length-1?"Let's go!":'Next';}
 function openTut(then){tutI=0;tutThen=then||null;tutShow();$('tut').style.display='flex';setTimeout(()=>$('tutNext').focus(),30);}
 function closeTut(play){$('tut').style.display='none';try{localStorage.setItem('kaalai_tut','1');}catch(e){}const f=tutThen;tutThen=null;if(play&&f)f();else $('go').focus();}
@@ -1323,7 +1318,7 @@ function renderBoard(){if(!$('board'))return;const list=$('blist'),note=$('bnote
     const dot=document.createElement('i');dot.style.background=r.fur;
     const who=document.createElement('span');const nb=document.createElement('b');nb.textContent=r.bull+(r.win?' ✓':'');if(r.win)nb.title='Broke free';const sm=document.createElement('small');sm.textContent=[r.breed,r.owner,r.village].filter(Boolean).join(' · ');who.append(nb,sm);
     const st=document.createElement('small');st.className='bst';st.textContent=`${r.m} m · ${r.tm} tamers`;
-    const pt=document.createElement('strong');pt.textContent=r.pts.toLocaleString();if(boardTab==='all'&&ONLINE&&voucherFor(i)){const vb=document.createElement('small');vb.className='vb';vb.textContent='🎁 '+money(voucherFor(i));who.append(vb);}
+    const pt=document.createElement('strong');pt.textContent=r.pts.toLocaleString();
     li.append(rk,dot,who,st,pt);list.append(li);});}
 function openBoard(){$('pname').value=playerName();renderBoard();$('board').style.display='flex';setTimeout(()=>$('bclose').focus(),30);}
 function initBoard(){document.querySelectorAll('.btab').forEach(t=>t.onclick=()=>{boardTab=t.dataset.t;renderBoard();});
@@ -1341,12 +1336,8 @@ function cleanPrize(v){if(!v||typeof v!=='object')return Object.assign({},PRIZE_
 function closeDate(){const [y,m,d]=PRIZE.close.split('-').map(Number);return new Date(y,m-1,d,23,59,59);}
 function closeText(){return closeDate().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
 function contestOpen(){return Date.now()<=closeDate().getTime();}
-function renderPrizes(){const ps=$('prizestrip');if(!ps)return;ps.innerHTML='';
-  const h=document.createElement('b');h.textContent=`🎁 Win ${PRIZE.title}`;const row=document.createElement('div');row.className='pzrow';
-  PRIZE.amounts.forEach((a,i)=>{const c=document.createElement('span');const k=document.createElement('small');k.textContent=['1st','2nd','3rd'][i]||((i+1)+'th');const v=document.createElement('strong');v.textContent=money(a);c.append(k,v);row.append(c);});
-  const t=document.createElement('small');t.className='pzt';t.textContent=contestOpen()?`Top ${PRIZE.amounts.length} bulls on the online leaderboard on ${closeText()} win.`:`Contest closed on ${closeText()}.`;
-  ps.append(h,row,t);const bp=$('bprize');if(bp){bp.textContent=(PRIZE.rules?PRIZE.rules+' ':'')+`Closes ${closeText()}.`;}renderBoard();}
-function voucherFor(i){return i<PRIZE.amounts.length?PRIZE.amounts[i]:0;}
+function renderPrizes(){renderBoard();}
+function voucherFor(i){return 0;}
 // usage stats: one document per signed-in player who can save; counts only, no names
 let statQ=Promise.resolve();
 function recordStats(row,secs,coins){statQ=statQ.then(async()=>{await ONLINE_READY;if(!DB||!UID||canPost===false)return;try{const ref=DB.doc('stats/'+UID);const sn=await ref.get();const o=sn.exists?JSON.parse(JSON.stringify(sn.data())):{};
@@ -1356,11 +1347,7 @@ function recordStats(row,secs,coins){statQ=statQ.then(async()=>{await ONLINE_REA
   o.custom=MYB.length;o.device=coarse?'phone':'desktop';o.first=+o.first||Date.now();o.last=Date.now();await ref.set(o);}catch(e){if(e&&(e.code==='invalid_argument'||e.code==='permission-denied'))canPost=false;}});}
 // claims: a top player leaves a contact so Chimertech can send the voucher; only admins read them
 function myOnlineRank(){if(!ONLINE||!UID)return 0;const rows=bestPerBull(ONLINE).sort((a,b)=>b.pts-a.pts||b.m-a.m);const i=rows.findIndex(r=>r.mine);return i<0?0:i+1;}
-function renderClaimBox(){const box=$('claimbox');if(!box)return;if(BACKEND!=="fb"){box.style.display="none";return;}const rk=myOnlineRank();box.innerHTML='';
-  if(!rk||rk>PRIZE.amounts.length||canPost===false){box.style.display='none';return;}box.style.display='block';
-  const b=document.createElement('b');b.textContent=`You're No. ${rk} online, in line for a ${money(voucherFor(rk-1))} voucher!`;const s=document.createElement('span');
-  s.textContent=myClaim?' Your contact details are saved. Chimertech will reach you after the contest closes.':' Leave your contact details so Chimertech can send it if you are still in the top '+PRIZE.amounts.length+' when the contest closes.';
-  const btn=document.createElement('button');btn.className='lbbtn';btn.textContent=myClaim?'Edit details':'Claim my voucher';btn.onclick=openClaim;box.append(b,s,btn);}
+function renderClaimBox(){const box=$('claimbox');if(box){box.innerHTML='';box.style.display='none';}}
 function openClaim(){const f=$('cf');f.reset();f.cname.value=myClaim?myClaim.name:(playerName()||(breed.custom?breed.owner:''));f.ccontact.value=myClaim?myClaim.contact:'';f.ccity.value=myClaim?myClaim.city||'':(breed.custom?breed.village||'':'');$('cfErr').textContent='';$('claim').style.display='flex';setTimeout(()=>f.cname.focus(),30);}
 function initClaim(){$('cfCancel').onclick=()=>{$('claim').style.display='none';};
   $('cf').onsubmit=async e=>{e.preventDefault();const f=$('cf');const name=clip(f.cname.value,40),contact=clip(f.ccontact.value,60),city=clip(f.ccity.value,40);
@@ -1443,7 +1430,7 @@ const TA=new Map(Object.entries({
 'When a tamer grabs your hump, mash Space as fast as you can until the red ring empties. Space also hits tamers next to or behind you.':'வீரர் திமிலைப் பிடித்தால், சிவப்பு வளையம் காலியாகும் வரை SPACE-ஐ வேகமாக அழுத்து. அருகிலும் பின்னாலும் உள்ள வீரர்களையும் SPACE முட்டித் தள்ளும்.',
 'Tap Jump, or swipe up, to leap over hay bales. Running into one slows you down and costs points.':'தாவு பட்டனைத் தட்டு அல்லது மேலே ஸ்வைப் செய்து வைக்கோல் கட்டுகளைத் தாண்டு. மோதினால் வேகமும் புள்ளிகளும் குறையும்.',
 'Press F to leap over hay bales. Running into one slows you down and costs points.':'F அழுத்தி வைக்கோல் கட்டுகளைத் தாண்டு. மோதினால் வேகமும் புள்ளிகளும் குறையும்.',
-'Earn points for every metre, every tamer you beat and every prize coin. You lose points each time you are grabbed. The top bulls on the leaderboard win Chimertech vouchers!':'ஒவ்வொரு மீட்டருக்கும், வீழ்த்தும் ஒவ்வொரு வீரருக்கும், ஒவ்வொரு பரிசுக் காசுக்கும் புள்ளிகள். பிடிபடும் ஒவ்வொரு முறையும் புள்ளிகள் குறையும். தரவரிசையில் முன்னிலை பெறும் காளைகளுக்கு சைமர்டெக் வவுச்சர்கள்!',
+'Earn points for every metre, every tamer you beat and every prize coin. You lose points each time you are grabbed.':'ஒவ்வொரு மீட்டருக்கும், வீழ்த்தும் ஒவ்வொரு வீரருக்கும், ஒவ்வொரு பரிசுக் காசுக்கும் புள்ளிகள். பிடிபடும் ஒவ்வொரு முறையும் புள்ளிகள் குறையும்.',
 '👆 Swipe or hold ◀ ▶ to steer':'👆 ஸ்வைப் அல்லது ◀ ▶ திசை மாற்று','⌨️ Use ← → to steer':'⌨️ ← → கொண்டு திசை மாற்று','💪 Hold CHARGE to bowl them over!':'💪 பாய்ச்சலை அழுத்தி வீழ்த்து!','💪 Hold W to charge through!':'💪 W அழுத்திப் பாய்ந்து செல்!',
 '👊 Tap SHAKE fast!':'👊 உதறு பட்டனை வேகமாகத் தட்டு!','👊 Mash SPACE to shake free!':'👊 SPACE-ஐ வேகமாக அழுத்தி உதறு!','⬆️ Tap JUMP over the hay!':'⬆️ தாவு! வைக்கோலைத் தாண்டு!','⬆️ Press F to jump the hay!':'⬆️ F அழுத்தி வைக்கோலைத் தாண்டு!','🟩 Grab green blocks to refill stamina':'🟩 பச்சைக் கட்டிகள் சக்தியை நிரப்பும்',
 'Bowled over!':'வீழ்த்தியாச்சு!','FREE!':'விடுதலை!','FURY! Nobody can hold you':'ஆவேசம்! யாரும் பிடிக்க முடியாது','Golden garland! Double prizes':'தங்க மாலை! இரட்டிப்புப் பரிசு','Grabbed! Mash Space':'பிடிபட்டாய்! SPACE அழுத்து','Mineral block! Stamina +45':'தாது கட்டி! சக்தி +45',
