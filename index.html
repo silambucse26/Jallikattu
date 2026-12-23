@@ -1314,7 +1314,18 @@ let DB=null,UID=null,ONLINE=null,onState='loading',canPost=null,boardTab='all',l
 function bestPerBull(rows){const m={};rows.forEach(r=>{const k=(r.key||r.bull+'|'+r.owner);if(!m[k]||r.pts>m[k].pts)m[k]=r;});return Object.values(m);}
 function rankOf(rows,row){const s=rows.slice().sort((a,b)=>b.pts-a.pts);const i=s.findIndex(r=>r.bull===row.bull&&r.owner===row.owner&&r.pts===row.pts);return i<0?0:i+1;}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.append(s);});}
-let BACKEND='none',onlineReady;const ONLINE_READY=new Promise(r=>onlineReady=r);
+let BACKEND='none',SB=null,onlineReady;const ONLINE_READY=new Promise(r=>onlineReady=r);
+function sbHeaders(extra){return Object.assign({'apikey':SB.key,'Authorization':'Bearer '+SB.key},extra||{});}
+async function fetchSupabaseBoard(){
+  if(!SB)return;
+  try{
+    const res=await fetch(SB.url+'/rest/v1/runs?select=*&order=pts.desc,m.desc&limit=500',{headers:sbHeaders()});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    ONLINE=(Array.isArray(data)?data:[]).map(r=>{const c=cleanRow(Object.assign({},r,{d:r.played_at?Date.parse(r.played_at):Date.now()}));if(c){c.key=c.bull+'|'+c.owner.toLowerCase();}return c;}).filter(Boolean);
+    onState='ok';renderBoard();
+  }catch(e){console.warn('supabase fetch',e);if(!ONLINE)onState='err';renderBoard();}
+}
 async function initFirebase(){const cfg=window.KAALAI_FIREBASE;for(const f of['app','auth','firestore'])await loadScript(`lib/firebase-${f}-compat.js`);
   firebase.initializeApp(cfg);const auth=firebase.auth(),db=firebase.firestore();const em=window.KAALAI_EMULATOR;
   if(em){auth.useEmulator('http://'+em.auth);const [h,p]=em.firestore.split(':');db.useEmulator(h,+p);}
@@ -1322,7 +1333,16 @@ async function initFirebase(){const cfg=window.KAALAI_FIREBASE;for(const f of['a
   return {db,uid:user.uid};}
 async function initOnline(){try{await initOnline2();}finally{onlineReady();}}
 async function initOnline2(){try{
-  await loadScript('config.js').catch(()=>{});
+  await loadScript('/api/config.js').catch(()=>{});
+  if(!window.KAALAI_SUPABASE&&!window.KAALAI_FIREBASE)await loadScript('config.js').catch(()=>{});
+  const sbCfg=window.KAALAI_SUPABASE;
+  if(sbCfg&&sbCfg.url&&sbCfg.anonKey&&!sbCfg.url.includes('YOUR_PROJECT')){
+    SB={url:String(sbCfg.url).replace(/\/+$/,''),key:String(sbCfg.anonKey)};
+    BACKEND='sb';canPost=true;
+    await fetchSupabaseBoard();
+    setInterval(()=>{if(document.visibilityState==='visible')fetchSupabaseBoard();},30000);
+    return;
+  }
   if(window.KAALAI_FIREBASE){const r=await initFirebase();DB=r.db;UID=r.uid;canPost=true;BACKEND='fb';}
   else{if(!window.claude||!window.claude.use){onState='off';renderBoard();return;}
     const db=await window.claude.use('db');let u=null;try{u=await window.claude.use('user');}catch(e){}
@@ -1335,7 +1355,17 @@ async function initOnline2(){try{
  }catch(e){console.warn('online',e);onState='off';renderBoard();}}
 
 let posting=false,postQ=null;
-async function postOnline(row){await ONLINE_READY;if(!DB||!UID||canPost===false)return false;if(posting){postQ=row;return true;}posting=true;
+async function postOnline(row){await ONLINE_READY;
+  if(BACKEND==='sb'&&SB){
+    try{
+      const payload={bull:row.bull,owner:row.owner,village:row.village||'',breed:row.breed||'',fur:row.fur||'#13883b',pts:row.pts,m:row.m,tm:row.tm,win:!!row.win,secs:Math.max(0,Math.round(S&&S.t||0)),coins:Math.max(0,Math.round(S&&S.coins||0)),device:coarse?'phone':'desktop'};
+      const res=await fetch(SB.url+'/rest/v1/runs',{method:'POST',headers:sbHeaders({'Content-Type':'application/json','Prefer':'return=minimal'}),body:JSON.stringify(payload)});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      await fetchSupabaseBoard();
+      return true;
+    }catch(e){console.warn('supabase post fail',e);return false;}
+  }
+  if(!DB||!UID||canPost===false)return false;if(posting){postQ=row;return true;}posting=true;
   try{const ref=DB.doc('board/'+UID);const snap=await ref.get();const cur=snap.exists?Object.assign({},snap.data().bulls||{}):{};
     const old=cleanRow(cur[row.key]);if(old&&old.pts>=row.pts){posting=false;return 'kept';}
     const keys=Object.keys(cur);if(!cur[row.key]&&keys.length>=30){keys.sort((a,b)=>((cur[a]||{}).pts||0)-((cur[b]||{}).pts||0));delete cur[keys[0]];}
@@ -1376,7 +1406,7 @@ function renderBoard(){if(!$('board'))return;const list=$('blist'),pod=$('bpodiu
     const pt=document.createElement('strong');pt.textContent=r.pts.toLocaleString();
     li.append(rk,dot,who,st,pt);list.append(li);});}
 function setPlayerName(v){const c=clip(v,30);try{localStorage.setItem('kaalai_player',c);}catch(e){}if($('pname')&&$('pname').value!==c)$('pname').value=c;if($('pstart')&&$('pstart').value!==c)$('pstart').value=c;}
-function openBoard(){$('pname').value=playerName();renderBoard();$('board').style.display='flex';setTimeout(()=>$('bclose').focus(),30);}
+function openBoard(){$('pname').value=playerName();if(BACKEND==='sb')fetchSupabaseBoard();renderBoard();$('board').style.display='flex';setTimeout(()=>$('bclose').focus(),30);}
 function initBoard(){document.querySelectorAll('.btab').forEach(t=>t.onclick=()=>{boardTab=t.dataset.t;renderBoard();});
   $('bclose').onclick=()=>{$('board').style.display='none';};$('lb1').onclick=openBoard;$('lb2').onclick=openBoard;
   const pn=playerName();if($('pstart')){$('pstart').value=pn;$('pstart').oninput=()=>setPlayerName($('pstart').value);}

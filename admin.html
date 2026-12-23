@@ -123,12 +123,13 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 const $=id=>document.getElementById(id);
 const clip=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f]/g,'').trim().slice(0,n);
 const N=v=>Math.max(0,+v||0);
-let DB=null,localMode=false,BOARD=[],ALL_RUNS=[],STATS=[],tab='lb',viewMode='best',query='';
+let DB=null,SB=null,sbMode=false,localMode=false,BOARD=[],ALL_RUNS=[],STATS=[],tab='lb',viewMode='best',query='';
 
 function cleanRow(r){
   if(!r||typeof r!=='object')return null;
   const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0));
   const o={
+    id:r.id!=null?r.id:null,
     key:clip(r.key,60),
     bull:clip(r.bull,24),
     owner:clip(r.owner||'Guest',30),
@@ -139,8 +140,12 @@ function cleanRow(r){
     m:n(r.m,1000),
     tm:n(r.tm,999),
     win:r.win===true,
-    d:n(r.d,9e15)
+    secs:n(r.secs,36000),
+    coins:n(r.coins,99999),
+    device:r.device==='phone'?'phone':'desktop',
+    d:n(r.d||(r.played_at?Date.parse(r.played_at):0),9e15)
   };
+  if(!o.key)o.key=o.bull+'|'+o.owner.toLowerCase();
   return o.bull?o:null;
 }
 
@@ -182,7 +187,7 @@ function bars(el,pairs){
 }
 
 function activeRows(){
-  const src=(viewMode==='all'&&localMode)?ALL_RUNS:BOARD;
+  const src=(viewMode==='all'&&(localMode||sbMode))?ALL_RUNS:BOARD;
   const sorted=src.slice().sort((a,b)=>b.pts-a.pts||b.m-a.m||b.d-a.d);
   if(!query)return sorted;
   const q=query.toLowerCase();
@@ -194,7 +199,7 @@ function render(){
   ['lb','ov'].forEach(t=>$('t-'+t).hidden=t!==tab);
   $('vBest').setAttribute('aria-pressed',viewMode==='best');
   $('vAll').setAttribute('aria-pressed',viewMode==='all');
-  $('vAll').hidden=!localMode;
+  $('vAll').hidden=!(localMode||sbMode);
 
   const rows=activeRows();
   $('lbn').textContent=rows.length+(rows.length===1?' entry':' entries');
@@ -267,6 +272,15 @@ function render(){
 
 async function removeRow(r,btn){
   if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Sure?';setTimeout(()=>{btn.dataset.sure='';btn.textContent='Remove';},3000);return;}
+  if(sbMode&&SB&&r.id!=null){
+    try{
+      btn.disabled=true;
+      const res=await fetch(SB.url+'/rest/v1/runs?id=eq.'+encodeURIComponent(r.id),{method:'DELETE',headers:{'apikey':SB.key,'Authorization':'Bearer '+SB.key}});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      await loadSupabase();
+    }catch(e){btn.disabled=false;btn.textContent='Failed';}
+    return;
+  }
   if(localMode){
     try{
       const raw=JSON.parse(localStorage.getItem('kaalai_runs')||'[]');
@@ -292,11 +306,48 @@ $('csv').onclick=()=>{
 $('search').oninput=()=>{query=$('search').value.trim();render();};
 $('vBest').onclick=()=>{viewMode='best';render();};
 $('vAll').onclick=()=>{viewMode='all';render();};
-$('refreshBtn').onclick=loadLocal;
+$('refreshBtn').onclick=()=>{if(sbMode)loadSupabase();else loadLocal();};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
 
+function statsFromRuns(runs){
+  const byOwner={};
+  runs.forEach(r=>{
+    const id=(r.owner||'Guest').toLowerCase();
+    const o=byOwner[id]||(byOwner[id]={id,runs:0,starts:0,wins:0,metres:0,secs:0,breeds:{},days:{},device:r.device||'desktop',last:0});
+    o.runs++;o.starts++;if(r.win)o.wins++;o.metres+=r.m;o.secs+=r.secs||0;
+    if(r.breed)o.breeds[r.breed]=(o.breeds[r.breed]||0)+1;
+    if(r.d){const dk=dayKey(new Date(r.d));o.days[dk]=(o.days[dk]||0)+1;if(r.d>o.last)o.last=r.d;}
+    o.device=r.device||o.device;
+  });
+  return Object.values(byOwner);
+}
+
+async function loadSupabase(){
+  sbMode=true;localMode=false;
+  $('localBanner').hidden=true;
+  $('modePill').textContent='Supabase · Live';
+  $('modePill').className='pill live';
+  try{
+    const res=await fetch(SB.url+'/rest/v1/runs?select=*&order=pts.desc,m.desc&limit=1000',{headers:{'apikey':SB.key,'Authorization':'Bearer '+SB.key}});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    ALL_RUNS=(Array.isArray(data)?data:[]).map(cleanRow).filter(Boolean);
+    BOARD=bestPerKey(ALL_RUNS);
+    STATS=statsFromRuns(ALL_RUNS);
+    $('app').hidden=false;
+    render();
+  }catch(e){
+    $('modePill').textContent='Supabase Error';
+    $('modePill').className='pill';
+    $('localBanner').hidden=false;
+    $('localBanner').querySelector('span').textContent='Could not fetch from Supabase ('+(e.message||'error')+'). Check config.js and run supabase.sql in your Supabase SQL Editor.';
+    $('app').hidden=false;
+    render();
+  }
+}
+
 function loadLocal(){
-  localMode=true;
+  localMode=true;sbMode=false;
   $('localBanner').hidden=false;
   $('modePill').textContent='Local Storage · Live';
   $('modePill').className='pill live';
@@ -312,7 +363,7 @@ function loadLocal(){
 }
 
 function startFirebaseData(){
-  localMode=false;
+  localMode=false;sbMode=false;
   $('localBanner').hidden=true;
   $('modePill').textContent='Firebase · Live';
   $('modePill').className='pill live';
@@ -321,7 +372,16 @@ function startFirebaseData(){
 }
 
 async function boot(){
-  try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src='config.js';s.onload=res;s.onerror=rej;document.head.append(s);});}catch(e){}
+  const loadCfg=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.append(s);});
+  try{await loadCfg('/api/config.js');}catch(e){}
+  if(!window.KAALAI_SUPABASE&&!window.KAALAI_FIREBASE){try{await loadCfg('config.js');}catch(e){}}
+  const sbCfg=window.KAALAI_SUPABASE;
+  if(sbCfg&&sbCfg.url&&sbCfg.anonKey&&!sbCfg.url.includes('YOUR_PROJECT')){
+    SB={url:String(sbCfg.url).replace(/\/+$/,''),key:String(sbCfg.anonKey)};
+    await loadSupabase();
+    setInterval(()=>{if(document.visibilityState==='visible')loadSupabase();},15000);
+    return;
+  }
   const cfg=window.KAALAI_FIREBASE;
   if(!cfg){
     loadLocal();
