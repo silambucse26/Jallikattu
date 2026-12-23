@@ -6,11 +6,11 @@
 <title>Kaalai: Run</title>
 <meta name="claude:search" content="A 3D bull escape game set in a Jallikattu arena, playable on desktop and phones. Pick a native breed, then dodge, charge and shake off tamers in veshtis who rush in from every side, switching between bull's-eye, chase and side cameras with slow-motion hits. Dusty sunlit arena, cheering crowds, Chimertech banners and horn sleeves. An endless-runner style action game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Tamil:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&family=Noto+Sans+Tamil:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#13883b;--gd:#0c5f29;--n:#0b2a6f;--y:#ffc928;--r:#e2402b;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#1d1208;color:#fff;font:16px/1.4 "Baloo 2","Noto Sans Tamil",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1208;color:#fff;font:16px/1.4 "Baloo 2","Noto Sans Devanagari","Noto Sans Tamil",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
 canvas{display:block;width:100vw;height:100vh}
 #hud{position:fixed;inset:0;pointer-events:none;display:none}
 .brand{position:absolute;top:12px;left:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:var(--g);padding:4px 12px 4px 6px;border-radius:10px;font-weight:800;letter-spacing:.5px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
@@ -168,7 +168,7 @@ body.shk #shakefx{opacity:1;animation:shk .12s infinite}body.shk #vig{opacity:0!
 @media (pointer:coarse){#touch .moves button{width:66px;height:66px}#touch .moves .big{width:92px;height:92px}#pw{top:auto}#meters{bottom:auto}}
 @media(prefers-reduced-motion:reduce){body.shk #shakefx,.pp,.pp.minus,#shake b{animation:none}}
 .ihlogo{float:left;height:38px;width:auto;margin:0 8px 0 0}
-html[lang=ta] #start h1{font-size:clamp(26px,5.4vw,38px);line-height:1.25}html[lang=ta] .breed b{font-size:13px}html[lang=ta] #start .card{padding-top:26px}
+html[lang=ta] #start h1,html[lang=hi] #start h1{font-size:clamp(26px,5.4vw,38px);line-height:1.25}html[lang=ta] .breed b,html[lang=hi] .breed b{font-size:13px}html[lang=ta] #start .card,html[lang=hi] #start .card{padding-top:26px}
 #start .card{padding-bottom:0;display:flex;flex-direction:column}
 #start h1{margin-bottom:2px}
 .tagl{margin:0 0 6px;color:#3a3a3a;font-size:15px;line-height:1.35}
@@ -190,7 +190,7 @@ html[lang=ta] #start h1{font-size:clamp(26px,5.4vw,38px);line-height:1.25}html[l
 @media (max-aspect-ratio:11/10){.playbar{margin:8px -16px 0;padding:6px 16px 10px}}
 @media (max-aspect-ratio:11/10){#start .card{max-height:80vh}#start .clogo{height:52px!important;width:auto}#start .logo{margin-bottom:-4px}#start h1{font-size:30px!important;margin-top:2px}.tagl{font-size:14px}
 .playbar .step{display:none}.playbar{padding-top:8px}.playbar .play{font-size:21px;padding:10px}.playbar .links button{font-size:13px;min-height:36px;line-height:1.15;padding:4px 6px}.step{margin:8px 0 4px}}
-#start .card{position:relative}.langb{position:absolute;top:10px;right:12px;z-index:2;background:var(--n);color:#fff;border:0;border-radius:999px;padding:6px 12px;font:700 13px "Noto Sans Tamil","Baloo 2","Noto Sans Tamil",system-ui;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#start .card{position:relative}.langbar{position:absolute;top:10px;right:12px;z-index:2;display:inline-flex;gap:3px;background:rgba(11,42,111,.12);padding:3px;border-radius:999px}.langb{background:transparent;color:var(--n);border:0;border-radius:999px;padding:4px 10px;font:700 12px "Noto Sans Devanagari","Noto Sans Tamil","Baloo 2",system-ui;cursor:pointer;line-height:1.2}.langb[aria-pressed=true]{background:var(--n);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .howto{display:block;width:100%;margin:6px 0 2px;background:#fff4cc;color:var(--n);border:2px solid var(--y);font-size:17px}
 .tutcard{width:min(460px,100%);text-align:center;padding-top:16px}
 .tutart{position:relative;height:190px;border-radius:16px;overflow:hidden;background:linear-gradient(#7fbcef,#cfe6f5 55%,#d9a56e 55%,#c48c55);margin-bottom:10px}
@@ -248,7 +248,7 @@ html[lang=ta] #start h1{font-size:clamp(26px,5.4vw,38px);line-height:1.25}html[l
 
 <div class="scr" id="start">
   <div class="card">
-    <button class="langb" id="langb">English</button>
+    <div class="langbar" id="langbar" role="group" aria-label="Language"><button class="langb" data-lang="ta" aria-pressed="false">தமிழ்</button><button class="langb" data-lang="hi" aria-pressed="false">हिन्दी</button><button class="langb" data-lang="en" aria-pressed="false">EN</button></div>
     <div class="logo"><img class="clogo" alt="Chimertech Private Limited"><div class="ctag">presents</div></div>
     <h1>Kaalai: <span>Run</span></h1>
     <p class="tagl">You are the bull. Shake off the tamers and run 1000 m to freedom.</p>
@@ -867,34 +867,35 @@ $('mfile').onchange=()=>{const f=$('mfile').files&&$('mfile').files[0];if(!f)ret
 try{fetch('music.mp3',{method:'HEAD'}).then(r=>{if(r.ok){$('mBundled').style.display='';let pref=null;try{pref=localStorage.getItem('kaalai_track');}catch(e){}if(pref!=='gen')setTrack('bundled','music.mp3','');}}).catch(()=>{});}catch(e){}
 // ---------- Tamil commentary ----------
 const COM={
- start:[['கவனியுங்கள்... வாடிவாசல் திறக்கப்படுகிறது. இந்தக் களம்... இந்தக் காளைக்கு மட்டுமே சொந்தம்.','Attention... the Vaadivaasal opens. This arena belongs to this bull alone.'],['வீரர்களே... இது உங்களுக்கான சவால். இந்தக் காளையைத் தொட... தைரியம் வேண்டும்.','Tamers... this is your challenge. To touch this bull... takes courage.']],
- grab:[['{n}ஆம் எண் வீரர்... திமிலைப் பிடித்துவிட்டார். காளையே... உதறு!','Tamer {n} has the hump. Bull... shake!'],['பிடி விழுந்தது. {n}ஆம் எண். இது... சோதனை நேரம்.','A grip. Number {n}. This is the moment of truth.']],
- off:[['{n}ஆம் எண்... வெளியேற்றப்படுகிறார்.','Number {n}... is evicted.'],['பிடி நழுவியது. காளை... தொடர்கிறது.','The grip slipped. The bull... carries on.']],
- toss:[['கொம்பு... பேசியது.','The horns... have spoken.'],['தூக்கி எறியப்பட்டார். இது... காளையின் களம்.','Thrown aside. This is the bull\'s arena.']],
- bowl:[['நேராக மோதல். யாரும்... நிற்க முடியாது.','Head on. No one... can stand.']],
- hook:[['பக்கவாட்டுத் தாக்குதல். வீரர்... வீழ்ந்தார்.','A side strike. The tamer... falls.']],
- kick:[['பின்னால் வந்தவர்... கவனிக்கப்பட்டார்.','The one behind... has been noticed.']],
- roar:[['காளை... எச்சரிக்கிறது.','The bull... warns you.']],
- jump:[['தாவியது. தடை... ஒரு பொருட்டல்ல.','It leapt. Obstacles... mean nothing.']],
- hay:[['தடுமாற்றம். வீரர்களே... இதுதான் உங்கள் வாய்ப்பு.','A stumble. Tamers... this is your chance.']],
- block:[['சைமர்டெக் தாது உப்புக் கட்டி. காளைக்கு... புது பலம்.','Chimertech mineral block. New strength for the bull.']],
- cane:[['கரும்பு. பொங்கல் பலம்... கிடைத்தது.','Sugarcane. Pongal power... gained.']],
- garland:[['தங்க மாலை. இனி... ஒவ்வொரு பரிசும் இரட்டிப்பு.','Golden garland. From now... every prize doubles.']],
- fury:[['ஆவேசம். இந்த நேரத்தில்... யாராலும் தொட முடியாது.','Fury. Right now... no one can touch it.']],
- combo:[['ஒருவர் பின் ஒருவராக... வீழ்கிறார்கள். அரங்கம் எழுந்து நிற்கிறது.','One after another... they fall. The arena rises.']],
- danger:[['பிடி இறுகுகிறது. காளையே... இது உன் கடைசி வாய்ப்பு.','The grip tightens. Bull... this is your last chance.']],
- half:[['பாதி தூரம். iHerd ஆப் சார்பாக... வாழ்த்துக்கள்.','Halfway. Congratulations... from the iHerd app.']],
- near:[['விடுதலை... நெருங்குகிறது. சங்கம் 5 உலகத் தமிழ் ஜல்லிக்கட்டு... உன்னைக் கவனிக்கிறது.','Freedom... is near. Sangam 5 is watching you.']],
- win:[['காளையே... நீ வென்றாய். இந்த வயல்வெளி... இனி உனக்குச் சொந்தம். சைமர்டெக் சார்பாக... தங்கக் காசு.','Bull... you have won. These fields are yours. A gold coin from Chimertech.']],
- caught:[['இந்த முறை... வீரர்கள் வென்றார்கள். {n}ஆம் எண் வீரருக்குப் பரிசு. ஆனால்... இது முடிவல்ல.','This time... the tamers won. The prize goes to number {n}. But... this is not the end.']]};
+ start:[['கவனியுங்கள்... வாடிவாசல் திறக்கப்படுகிறது. இந்தக் களம்... இந்தக் காளைக்கு மட்டுமே சொந்தம்.','Attention... the Vaadivaasal opens. This arena belongs to this bull alone.','ध्यान दें... वाडीवासल खुल रहा है। यह मैदान... सिर्फ इस बैल का है।'],['வீரர்களே... இது உங்களுக்கான சவால். இந்தக் காளையைத் தொட... தைரியம் வேண்டும்.','Tamers... this is your challenge. To touch this bull... takes courage.','वीरों... यह तुम्हारे लिए चुनौती है। इस बैल को छूने के लिए... हिम्मत चाहिए।']],
+ grab:[['{n}ஆம் எண் வீரர்... திமிலைப் பிடித்துவிட்டார். காளையே... உதறு!','Tamer {n} has the hump. Bull... shake!','नंबर {n} वीर ने... कूबड़ पकड़ लिया है। बैल... झटक दो!'],['பிடி விழுந்தது. {n}ஆம் எண். இது... சோதனை நேரம்.','A grip. Number {n}. This is the moment of truth.','पकड़ बन गई है। नंबर {n}। यही... असली इम्तिहान है।']],
+ off:[['{n}ஆம் எண்... வெளியேற்றப்படுகிறார்.','Number {n}... is evicted.','नंबर {n}... बाहर फेंक दिए गए।'],['பிடி நழுவியது. காளை... தொடர்கிறது.','The grip slipped. The bull... carries on.','पकड़ छूट गई। बैल... आगे बढ़ रहा है।']],
+ toss:[['கொம்பு... பேசியது.','The horns... have spoken.','सींगों ने... जवाब दे दिया।'],['தூக்கி எறியப்பட்டார். இது... காளையின் களம்.','Thrown aside. This is the bull\'s arena.','उठाकर फेंक दिया। यह... बैल का मैदान है।']],
+ bowl:[['நேராக மோதல். யாரும்... நிற்க முடியாது.','Head on. No one... can stand.','सीधी टक्कर। कोई... टिक नहीं सकता।']],
+ hook:[['பக்கவாட்டுத் தாக்குதல். வீரர்... வீழ்ந்தார்.','A side strike. The tamer... falls.','बगल से वार। वीर... गिर पड़ा।']],
+ kick:[['பின்னால் வந்தவர்... கவனிக்கப்பட்டார்.','The one behind... has been noticed.','पीछे से आने वाले को... सबक मिल गया।']],
+ roar:[['காளை... எச்சரிக்கிறது.','The bull... warns you.','बैल... चेतावनी दे रहा है।']],
+ jump:[['தாவியது. தடை... ஒரு பொருட்டல்ல.','It leapt. Obstacles... mean nothing.','छलांग लगा दी। रुकावटें... कुछ भी नहीं।']],
+ hay:[['தடுமாற்றம். வீரர்களே... இதுதான் உங்கள் வாய்ப்பு.','A stumble. Tamers... this is your chance.','लड़खड़ाहट। वीरों... यही तुम्हारा मौका है।']],
+ block:[['சைமர்டெக் தாது உப்புக் கட்டி. காளைக்கு... புது பலம்.','Chimertech mineral block. New strength for the bull.','साइमरटेक मिनरल ब्लॉक। बैल को... नई ताकत।']],
+ cane:[['கரும்பு. பொங்கல் பலம்... கிடைத்தது.','Sugarcane. Pongal power... gained.','गन्ना। पोंगल की ताकत... मिल गई।']],
+ garland:[['தங்க மாலை. இனி... ஒவ்வொரு பரிசும் இரட்டிப்பு.','Golden garland. From now... every prize doubles.','सोने की माला। अब से... हर इनाम दोगुना।']],
+ fury:[['ஆவேசம். இந்த நேரத்தில்... யாராலும் தொட முடியாது.','Fury. Right now... no one can touch it.','रौद्र रूप। इस समय... कोई इसे छू नहीं सकता।']],
+ combo:[['ஒருவர் பின் ஒருவராக... வீழ்கிறார்கள். அரங்கம் எழுந்து நிற்கிறது.','One after another... they fall. The arena rises.','एक के बाद एक... सब गिर रहे हैं। पूरा अखाड़ा गूंज उठा है।']],
+ danger:[['பிடி இறுகுகிறது. காளையே... இது உன் கடைசி வாய்ப்பு.','The grip tightens. Bull... this is your last chance.','पकड़ मजबूत हो रही है। बैल... यह तुम्हारा आखिरी मौका है।']],
+ half:[['பாதி தூரம். iHerd ஆப் சார்பாக... வாழ்த்துக்கள்.','Halfway. Congratulations... from the iHerd app.','आधी दूरी पूरी। iHerd ऐप की ओर से... बधाई।']],
+ near:[['விடுதலை... நெருங்குகிறது. சங்கம் 5 உலகத் தமிழ் ஜல்லிக்கட்டு... உன்னைக் கவனிக்கிறது.','Freedom... is near. Sangam 5 is watching you.','आज़ादी... करीब है। संगम 5... तुम्हें देख रहा है।']],
+ win:[['காளையே... நீ வென்றாய். இந்த வயல்வெளி... இனி உனக்குச் சொந்தம். சைமர்டெக் சார்பாக... தங்கக் காசு.','Bull... you have won. These fields are yours. A gold coin from Chimertech.','बैल... तुम जीत गए। ये खेत... अब तुम्हारे हैं। साइमरटेक की ओर से... सोने का सिक्का।']],
+ caught:[['இந்த முறை... வீரர்கள் வென்றார்கள். {n}ஆம் எண் வீரருக்குப் பரிசு. ஆனால்... இது முடிவல்ல.','This time... the tamers won. The prize goes to number {n}. But... this is not the end.','इस बार... वीर जीत गए। नंबर {n} को इनाम। लेकिन... यह अंत नहीं है।']]};
 const SLOW={start:1,win:1,caught:1,near:1,danger:1,half:1};
 // Recorded announcer clips: put vo/list.json (array of names like "start_1") and vo/<name>.mp3 beside index.html
 const VO={};let voCur=null;
 fetch('vo/list.json').then(r=>r.ok?r.json():[]).then(list=>{(list||[]).forEach(n=>{const k=String(n).replace(/_\d+$/,'');const a=new Audio('vo/'+n+'.mp3');a.preload='auto';(VO[k]=VO[k]||[]).push(a);});}).catch(()=>{});
 function playVO(key){const L=VO[key];if(!L||!L.length)return false;try{if(voCur){voCur.pause();}speechSynthesis&&speechSynthesis.cancel();const a=L[(Math.random()*L.length)|0];a.currentTime=0;a.volume=1;a.play().catch(()=>{});voCur=a;return true;}catch(e){return false;}}
-let comOn=true,comUntil=0,comPri=0,ttsNS=null,taVoice=null,lastNum='17';
+let comOn=true,comUntil=0,comPri=0,ttsNS=null,taVoice=null,hiVoice=null,lastNum='17';
 try{comOn=localStorage.getItem('kaalai_com')!=='0';}catch(e){}
-function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ta/i.test(x.lang));taVoice=v.find(x=>/valluvar|male|ravi|kumar|murugan|man\b/i.test(x.name)&&!/female/i.test(x.name))||v[0]||null;}catch(e){}}
+function pickVoice(){try{const all=speechSynthesis.getVoices();const v=all.filter(x=>/^ta/i.test(x.lang));taVoice=v.find(x=>/valluvar|male|ravi|kumar|murugan|man\b/i.test(x.name)&&!/female/i.test(x.name))||v[0]||null;
+  const hv=all.filter(x=>/^hi/i.test(x.lang));hiVoice=hv.find(x=>/hemant|madhur|male|ravi|man\b/i.test(x.name)&&!/female/i.test(x.name))||hv[0]||null;}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
 try{window.claude&&window.claude.use&&window.claude.use('tts').then(t=>{ttsNS=t;}).catch(()=>{});}catch(e){}
 function paSting(big){if(!AC||muted)return;const t=AC.currentTime;
@@ -904,9 +905,12 @@ function paSting(big){if(!AC||muted)return;const t=AC.currentTime;
   const src=AC.createBufferSource(),f=AC.createBiquadFilter(),gn=AC.createGain();src.buffer=buf;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2200,t+.5);gn.gain.value=big?.16:.09;src.connect(f).connect(gn).connect(master);src.start(t);
   duckMusic(big?4.5:2.4);
   if(crowdG){crowdG.gain.cancelScheduledValues(t);crowdG.gain.setValueAtTime(crowdG.gain.value,t);crowdG.gain.linearRampToValueAtTime(.16,t+.25);crowdG.gain.linearRampToValueAtTime(.06,t+2.2);}}
-function say(key,pri,num){const now=performance.now();pri=pri||1;if(now<comUntil&&pri<=comPri)return;const L=COM[key];if(!L)return;if(num)lastNum=num;const n=num||lastNum;let [ta,en]=L[(Math.random()*L.length)|0];ta=ta.split('{n}').join(n);en=en.split('{n}').join(n);
-  const slow=!!SLOW[key];comUntil=now+(slow?5200:2600);comPri=pri;const el=$('com');el.querySelector('b').textContent=ta;el.querySelector('span').textContent=en;el.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>el.classList.remove('show'),3400);
+function say(key,pri,num){const now=performance.now();pri=pri||1;if(now<comUntil&&pri<=comPri)return;const L=COM[key];if(!L)return;if(num)lastNum=num;const n=num||lastNum;let [ta,en,hi]=L[(Math.random()*L.length)|0];ta=ta.split('{n}').join(n);en=en.split('{n}').join(n);hi=(hi||en).split('{n}').join(n);
+  const isHi=typeof LANG!=='undefined'&&LANG==='hi';
+  const slow=!!SLOW[key];comUntil=now+(slow?5200:2600);comPri=pri;const el=$('com');el.querySelector('b').textContent=isHi?hi:ta;el.querySelector('span').textContent=en;el.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>el.classList.remove('show'),3400);
   if(!comOn||muted)return;$('live').classList.add('on');clearTimeout(say.l);say.l=setTimeout(()=>$('live').classList.remove('on'),slow?5000:2600);paSting(slow);
+  if(isHi){if(hiVoice){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(hi);u.voice=hiVoice;u.lang=hiVoice.lang;u.rate=slow?.85:1.0;u.pitch=.9;u.volume=1;speechSynthesis.speak(u);return;}catch(e){}}
+    if(ttsNS){ttsNS.speak(hi,{language:'hi',rate:slow?.82:.95,voice:'rounded'}).catch(()=>{});return;}}
   if(playVO(key))return;
   if(taVoice){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ta);u.voice=taVoice;u.lang=taVoice.lang;u.rate=slow?.82:1.0;u.pitch=.1;u.volume=1;speechSynthesis.speak(u);return;}catch(e){}}
   if(ttsNS){ttsNS.speak(ta,{language:'ta',rate:slow?.8:.95,voice:'rounded'}).catch(()=>{});}}
@@ -1325,7 +1329,7 @@ function initBoard(){document.querySelectorAll('.btab').forEach(t=>t.onclick=()=
   $('bclose').onclick=()=>{$('board').style.display='none';};$('lb1').onclick=openBoard;$('lb2').onclick=openBoard;
   $('pname').onchange=()=>{try{localStorage.setItem('kaalai_player',clip($('pname').value,30));}catch(e){}};}
 function sayMyBull(){if(!breed.custom)return say('start',3);const v=breed.village;
-  COM.mybull=[[`${breed.name}! ${breed.owner} அவர்களின் காளை${v?', '+v+'லிருந்து':''}! வாடிவாசல் திறந்தாச்சு, தில் இருந்தா பிடி!`,`${breed.name}! ${breed.owner}'s bull${v?' from '+v:''}! The gate is open. Catch it if you dare!`]];say('mybull',3);}
+  COM.mybull=[[`${breed.name}! ${breed.owner} அவர்களின் காளை${v?', '+v+'லிருந்து':''}! வாடிவாசல் திறந்தாச்சு, தில் இருந்தா பிடி!`,`${breed.name}! ${breed.owner}'s bull${v?' from '+v:''}! The gate is open. Catch it if you dare!`,`${breed.name}! ${breed.owner} का बैल${v?', '+v+' से':''}! वाडीवासल खुल गया है, हिम्मत है तो पकड़ो!`]];say('mybull',3);}
 
 // ---------- v11: prizes, usage stats, voucher claims, admin dashboard ----------
 const PRIZE_DEF={title:'Chimertech gift vouchers',cur:'₹',amounts:[10000,5000,1000],close:'2027-01-08',rules:'Top bulls on the online leaderboard when the contest closes win a voucher. Winners are confirmed by Chimertech.'};
@@ -1439,7 +1443,89 @@ const TA=new Map(Object.entries({
 'Unbeaten bull':'பிடிபடாத காளை','Bowled over':'வீழ்த்தல்','Fury':'ஆவேசம்','Horn toss':'கொம்பு வீச்சு','Leapt the hay':'வைக்கோல் தாவல்','Rear kick':'பின்னங்கால் உதை','Shaken off':'உதறல்','Side hook':'பக்கக் கொக்கி','Grabbed!':'பிடிபட்டாய்!','Stumbled':'தடுக்கல்','FREE! Freedom bonus':'விடுதலை போனஸ்!',
 "Bull's-eye view":'காளையின் பார்வை','Chase cam':'பின்தொடர் கேமரா','Side tracking cam':'பக்கக் கேமரா','Paused · tap or press P':'இடைநிறுத்தம் · தட்டவும் அல்லது P அழுத்தவும்',
 'Silver lamp':'வெள்ளி விளக்கு','Gold coin':'தங்கக் காசு','Bicycle':'சைக்கிள்','Motorbike':'மோட்டார் பைக்','Car':'கார்','Guest':'விருந்தினர்',
-'e.g. Karuppan':'எ.கா. கருப்பன்','e.g. Murugan':'எ.கா. முருகன்','e.g. Alanganallur':'எ.கா. அலங்காநல்லூர்'}));
+'e.g. Karuppan':'எ.கா. கருப்பன்','e.g. Murugan':'எ.கா. முருகன்','e.g. Alanganallur':'எ.கா. அலங்காநல்லூர்','🏆 TOP BULL':'🏆 முதன்மைக் காளை'}));
+const HI=new Map(Object.entries({
+'Arena':'अखाड़ा','You are free!':'आप आज़ाद हैं!','Stamina':'सहनशक्ति',"Tamers' grip":'पकड़ की ताकत','Points':'अंक','SHAKE!':'झटको!','Mash SPACE':'SPACE तेज़ी से दबाएँ','Tap SHAKE fast':'तेज़ी से टैप करें!',
+'Charge':'धावा','Shake':'झटको','Jump':'कूदो','presents':'प्रस्तुत करता है','Kaalai:':'कालई:','Run Free':'आज़ादी की दौड़','Run':'दौड़','You are the bull. Shake off the tamers and run 1000 m to freedom.':'तुम बैल हो! वीरों को झटककर गिराओ और 1000 मी दौड़कर आज़ाद हो जाओ।','⚙ More options':'⚙ और विकल्प','Controls':'नियंत्रण','Start the run':'दौड़ शुरू करें',
+'You are the bull. The tamers are coming from every side. Break out of the arena and run for the open fields.':'तुम बैल हो! हर तरफ से वीर दौड़े आ रहे हैं। अखाड़ा तोड़कर खुले खेतों की ओर भागो!',
+'Chimertech gift vouchers':'साइमरटेक गिफ्ट वाउचर','1st':'पहला','2nd':'दूसरा','3rd':'तीसरा',
+'Sangam 5 Global Tamil Jallikattu':'संगम 5 ग्लोबल तमिल जल्लीकट्टू','Jan 08, 2027 · with Chimertech and the iHerd app':'08 जनवरी 2027 · साइमरटेक और iHerd ऐप के साथ',
+'Choose your bull':'अपना बैल चुनें','Kangayam':'कांगायम','Pulikulam':'पुलिकुलम','Umblachery':'उम्बलचेरी','Bargur':'बरगुर','Speed':'गति','Strength':'ताकत',
+'Your own bulls':'आपके अपने बैल','Add your bull':'अपना बैल जोड़ें','Edit your bull':'अपना बैल संपादित करें','Edit':'बदलें',
+'Tall grey-white bull with long sweeping horns. Balanced and tireless.':'लंबे घुमावदार सींगों वाला ऊँचा सफ़ेद-स्लेटी बैल। संतुलित और अथक।',
+'Compact, dark and fast. The classic Jallikattu sprinter.':'गठीला, गहरा रंग और तेज़। जल्लीकट्टू का पारंपरिक धावक बैल।',
+'Stocky grey bull with white socks. Short horns, huge strength.':'सफ़ेद पैरों वाला मज़बूत स्लेटी बैल। छोटे सींग, अपार ताकत।',
+'Fiery red-brown hill bull with white patches. Quick, with deep stamina.':'सफ़ेद धब्बों वाला लाल-भूरा पहाड़ी बैल। फुर्तीला और ज़बरदस्त सहनशक्ति वाला।',
+'Horn paint ·':'सींग का रंग ·','prize coins saved':'इनामी सिक्के जमा','Chimertech green':'साइमरटेक हरा','Unlocked':'खुला हुआ','Royal red & gold':'शाही लाल और सुनहरा','Silver & blue':'चाँदी और नीला','Festival rainbow':'उत्सव इंद्रधनुष',
+'Background music':'बैकग्राउंड संगीत','Festival beat':'उत्सव की धुन','Pongal theme':'पोंगल थीम','Use my own MP3…':'मेरा अपना MP3 चुनें…',"That file isn't audio.":'यह ऑडियो फ़ाइल नहीं है।',
+'or':'या','Steer away from tamers':'वीरों से बचकर रास्ता बदलें','Charge: run faster and bowl over anyone in front':'धावा: तेज़ दौड़ें और सामने खड़े किसी को भी गिरा दें',
+'Shake: throws off whoever grabs you and hits tamers nearby. Mash it!':'झटको: पकड़ने वाले को दूर फेंके और पास के वीरों को टक्कर मारे। तेज़ी से दबाएँ!',
+'Jump over hay bales':'भूसे के गट्ठों के ऊपर से कूदें','Green blocks':'हरे ब्लॉक','Chimertech mineral blocks refill your stamina':'साइमरटेक मिनरल ब्लॉक आपकी सहनशक्ति भरते हैं',
+'Swipe or ◀ ▶':'स्वाइप करें या ◀ ▶','Hold to run faster and bowl tamers over':'तेज़ दौड़ने और वीरों को गिराने के लिए दबाए रखें','Throws off whoever grabs you and hits tamers nearby. Tap fast!':'पकड़ने वालों को झटककर पास के वीरों को गिराता है। तेज़ी से टैप करें!','Leap over hay bales (or swipe up)':'भूसे के गट्ठों पर से कूदें (या ऊपर स्वाइप करें)',
+'▶ How to play':'▶ कैसे खेलें','Leave the gate':'मैदान में उतरो!','🏆 Leaderboard':'🏆 लीडरबोर्ड',
+'Tip: charge straight through tamers who stand in front of you.':'सुझाव: सामने खड़े वीरों पर सीधे धावा बोलकर उन्हें गिरा दें।',
+'Healthy cattle, stronger herds':'स्वस्थ मवेशी, मज़बूत झुंड','Free!':'आज़ाद!','The fields are yours':'अब ये खेत तुम्हारे हैं','Caught!':'पकड़े गए!',
+'metres run':'मीटर दौड़','tamers shaken off':'वीर गिराए गए','seconds':'सेकंड','Keep your herd as strong as this bull':'अपने झुंड को भी इस बैल जितना मज़बूत रखें',
+'Herbal udder care':'हर्बल थन देखभाल','Spot mastitis early':'थनैला की समय पर पहचान','Teat dip with dip cup':'डिप कप से थन सुरक्षा','iHerd app':'iHerd ऐप','Farmers, vets and sellers in one place':'किसान, पशु चिकित्सक और विक्रेता एक ही जगह',
+'Run again':'फिर से दौड़ें','Care for your herd at':'अपने झुंड की देखभाल के लिए',
+"Enter your bull's details, then play as it. Everything stays on this device; only the name, owner, village and score go on the leaderboard.":'अपने बैल का विवरण दर्ज करें और उसी के रूप में खेलें। सब कुछ इसी डिवाइस में रहता है; केवल नाम, मालिक, गाँव और स्कोर लीडरबोर्ड पर जाते हैं।',
+"Bull's name *":'बैल का नाम *',"Owner's name *":'मालिक का नाम *','Village or district':'गाँव या ज़िला','Age (years)':'उम्र (वर्ष)','Breed (sets speed, stamina, strength)':'नस्ल (गति, सहनशक्ति, ताकत तय करती है)','Horns':'सींग','Short':'छोटे','Medium':'मध्यम','Long':'लंबे',
+'Body colour':'शरीर का रंग','Custom colour':'अन्य रंग','White socks':'सफ़ेद पैर','White patches':'सफ़ेद धब्बे','Photo (optional, kept on this device)':'फ़ोटो (वैकल्पिक, केवल इस डिवाइस में)','No photo':'कोई फ़ोटो नहीं',
+'Remove':'हटाएँ','Save and choose':'सहेजें और चुनें','Cancel':'रद्द करें','Delete':'मिटाएँ','Tap again to delete':'मिटाने के लिए फिर टैप करें','Give your bull a name.':'अपने बैल को एक नाम दें।',"Add the owner's name.":'मालिक का नाम जोड़ें।','That file is not a photo we can read.':'यह फ़ाइल पढ़ी जाने योग्य फ़ोटो नहीं है।',
+'Could not save. Try a smaller photo.':'सहेजा नहीं जा सका। छोटी फ़ोटो आज़माएँ।',
+'Bull leaderboard':'बैल लीडरबोर्ड','Sangam 5 Global Tamil Jallikattu · with Chimertech':'संगम 5 ग्लोबल तमिल जल्लीकट्टू · साइमरटेक के साथ','Everyone':'सभी','This device':'यह डिवाइस',
+'Loading the online leaderboard…':'ऑनलाइन लीडरबोर्ड लोड हो रहा है…',"The online leaderboard can't be reached right now. Showing this device's runs.":'ऑनलाइन लीडरबोर्ड अभी उपलब्ध नहीं है। इस डिवाइस की दौड़ें दिखाई जा रही हैं।',
+"The online leaderboard isn't available here (sign in to claude.ai to see it). Showing this device's runs.":'ऑनलाइन लीडरबोर्ड यहाँ उपलब्ध नहीं है। इस डिवाइस की दौड़ें दिखाई जा रही हैं।',
+'Your runs are kept on this device. Only invited players can post to the online board.':'आपकी दौड़ें इसी डिवाइस में सहेजी जाती हैं। केवल आमंत्रित खिलाड़ी ऑनलाइन बोर्ड पर पोस्ट कर सकते हैं।',
+'Best run of every bull, from all players.':'सभी खिलाड़ियों के हर बैल की सर्वश्रेष्ठ दौड़।','Best run of each bull played on this device.':'इस डिवाइस पर खेले गए हर बैल की सर्वश्रेष्ठ दौड़।','No runs yet. Be the first bull on the board!':'अभी कोई दौड़ नहीं है। बोर्ड पर पहला बैल बनें!',
+'Your name (for the four stock breeds)':'आपका नाम (चार मुख्य नस्लों के लिए)',
+'Points: 1 per metre, bonuses for every tamer you beat and prize coin you pick up, minus points each time a tamer grabs you, and 500 plus a speed bonus for breaking free.':'अंक: हर मीटर पर 1, हर वीर को हराने और इनामी सिक्का उठाने पर बोनस, हर बार पकड़े जाने पर कटौती, और आज़ाद होने पर 500 + गति बोनस।',
+'Close':'बंद करें','Back':'पीछे','Next':'आगे',"Let's go!":'चलो मैदान में!','Skip tutorial':'ट्यूटोरियल छोड़ें','FREEDOM':'आज़ादी',
+'You are the bull':'तुम बैल हो','Steer':'दिशा बदलो','Shake them off':'उन्हें झटक दो','Points and prizes':'अंक और इनाम',
+'Run 1000 m down the arena and burst through the Freedom gate. Tamers will rush at you from every side.':'अखाड़े में 1000 मीटर दौड़ें और आज़ादी का द्वार तोड़कर बाहर निकलें। हर तरफ से वीर आप पर झपटेंगे।',
+'Swipe left or right on the screen, or hold ◀ ▶, to swerve around tamers.':'वीरों से बचने के लिए स्क्रीन पर बाएँ-दाएँ स्वाइप करें, या ◀ ▶ दबाए रखें।',
+'Use the ← → arrow keys, or A and D, to swerve around tamers.':'वीरों से बचने के लिए ← → एरो कुंजी या A और D का उपयोग करें।',
+'Hold Charge to run faster and knock over tamers standing in front of you. It uses stamina, and green Chimertech blocks refill it.':'तेज़ दौड़ने और सामने खड़े वीरों को गिराने के लिए धावा दबाए रखें। इसमें सहनशक्ति खर्च होती है, और हरे साइमरटेक ब्लॉक इसे फिर भरते हैं।',
+'Hold W or ↑ to run faster and knock over tamers standing in front of you. It uses stamina, and green Chimertech blocks refill it.':'तेज़ दौड़ने और सामने खड़े वीरों को गिराने के लिए W या ↑ दबाए रखें। इसमें सहनशक्ति खर्च होती है, और हरे साइमरटेक ब्लॉक इसे फिर भरते हैं।',
+'When a tamer grabs your hump, tap Shake as fast as you can until the red ring empties. Shake also hits tamers next to or behind you.':'जब कोई वीर आपका कूबड़ पकड़े, तो लाल घेरा खाली होने तक झटको बटन तेज़ी से टैप करें। झटको पास और पीछे के वीरों को भी गिराता है।',
+'When a tamer grabs your hump, mash Space as fast as you can until the red ring empties. Space also hits tamers next to or behind you.':'जब कोई वीर आपका कूबड़ पकड़े, तो लाल घेरा खाली होने तक SPACE तेज़ी से दबाएँ। SPACE पास और पीछे के वीरों को भी गिराता है।',
+'Tap Jump, or swipe up, to leap over hay bales. Running into one slows you down and costs points.':'भूसे के गट्ठों पर से कूदने के लिए कूदो टैप करें या ऊपर स्वाइप करें। टकराने से गति और अंक कम होते हैं।',
+'Press F to leap over hay bales. Running into one slows you down and costs points.':'भूसे के गट्ठों पर से कूदने के लिए F दबाएँ। टकराने से गति और अंक कम होते हैं।',
+'Earn points for every metre, every tamer you beat and every prize coin. You lose points each time you are grabbed.':'हर मीटर, हर हराए गए वीर और हर इनामी सिक्के पर अंक कमाएँ। हर बार पकड़े जाने पर अंक कम होते हैं।',
+'👆 Swipe or hold ◀ ▶ to steer':'👆 दिशा बदलने के लिए स्वाइप करें या ◀ ▶ दबाएँ','⌨️ Use ← → to steer':'⌨️ दिशा बदलने के लिए ← → दबाएँ','💪 Hold CHARGE to bowl them over!':'💪 गिराने के लिए धावा दबाए रखें!','💪 Hold W to charge through!':'💪 आगे चीरने के लिए W दबाए रखें!',
+'👊 Tap SHAKE fast!':'👊 झटको तेज़ी से टैप करें!','👊 Mash SPACE to shake free!':'👊 छूटने के लिए SPACE तेज़ी से दबाएँ!','⬆️ Tap JUMP over the hay!':'⬆️ भूसे पर से कूदो टैप करें!','⬆️ Press F to jump the hay!':'⬆️ भूसे पर से कूदने के लिए F दबाएँ!','🟩 Grab green blocks to refill stamina':'🟩 सहनशक्ति भरने के लिए हरे ब्लॉक उठाएँ',
+'Bowled over!':'धराशायी!','FREE!':'आज़ाद!','FURY! Nobody can hold you':'रौद्र रूप! कोई तुम्हें रोक नहीं सकता','Golden garland! Double prizes':'सोने की माला! दोगुना इनाम','Grabbed! Mash Space':'पकड़े गए! SPACE दबाएँ','Mineral block! Stamina +45':'मिनरल ब्लॉक! सहनशक्ति +45',
+'Need stamina to roar':'दहाड़ने के लिए सहनशक्ति चाहिए','ROAR!':'दहाड़!','Shaken off!':'छुड़ा लिया!','Stumbled on hay!':'भूसे से लड़खड़ा गए!','Sugarcane! Full stamina':'गन्ना! पूरी सहनशक्ति','Horn toss!':'सींग का वार!',
+'This viewer blocks the tilt sensor · swipe instead':'यहाँ टिल्ट सेंसर बंद है · स्वाइप करें','Tilt is not available here · swipe instead':'यहाँ टिल्ट उपलब्ध नहीं है · स्वाइप करें','Tilt off · swipe to steer':'टिल्ट बंद · स्वाइप से चलाएँ','Tilt on · hold your phone level':'टिल्ट चालू · फ़ोन सीधा रखें',
+'Unbeaten bull':'अजेय बैल','Bowled over':'धराशायी','Fury':'रौद्र रूप','Horn toss':'सींग का वार','Leapt the hay':'भूसे पर छलांग','Rear kick':'पिछली लात','Shaken off':'झटका','Side hook':'बगल का वार','Grabbed!':'पकड़े गए!','Stumbled':'लड़खड़ाए','FREE! Freedom bonus':'आज़ादी बोनस!',
+"Bull's-eye view":'बैल की नज़र से','Chase cam':'पीछा कैमरा','Side tracking cam':'साइड कैमरा','Paused · tap or press P':'रुका हुआ · टैप करें या P दबाएँ',
+'Silver lamp':'चाँदी का दीया','Gold coin':'सोने का सिक्का','Bicycle':'साइकिल','Motorbike':'मोटरसाइकिल','Car':'कार','Guest':'अतिथि',
+'e.g. Karuppan':'उदा. करुप्पन','e.g. Murugan':'उदा. मुरुगन','e.g. Alanganallur':'उदा. अलंगानल्लूर','🏆 TOP BULL':'🏆 शीर्ष बैल'}));
+const hw=s=>HI.get(s)||s;
+const HIR=[
+ [/^([+−-]\d+) (.+)$/,(m,a,b)=>HI.has(b)?`${a} ${HI.get(b)}`:m],
+ [/^(\d+) m to freedom$/,(m,a)=>`आज़ादी ${a} मी दूर`],
+ [/^(\d+)th$/,(m,a)=>`${a}वाँ`],
+ [/^🔒 (\d+) coins$/,(m,a)=>`🔒 ${a} सिक्के`],
+ [/^Playing: (.+)$/,(m,a)=>`चल रहा है: ${a}`],
+ [/^Your best: (\d+) m( · broke free)?$/,(m,a,b)=>`आपका सर्वश्रेष्ठ: ${a} मी${b?' · आज़ाद हुए':''}`],
+ [/^You broke through the Freedom gate with (\d+) tamers shaken off and (\d+) sent flying\.$/,(m,a,b)=>`आपने ${a} वीरों को झटककर और ${b} को हवा में उछालकर आज़ादी का द्वार तोड़ दिया!`],
+ [/^The tamers held on (\d+) m into the arena, (\d+) m short of the gate\..*$/,(m,a,b)=>`वीरों ने आपको अखाड़े में ${a} मी पर पकड़ लिया, द्वार से ${b} मी पहले। पकड़े जाने पर तेज़ी से झटकें और सामने खड़े वीरों पर धावा बोलें।`],
+ [/^Prize: (.+) \((.+)\)$/,(m,a,b)=>`पुरस्कार: ${hw(a)}`],
+ [/^(\d+) prize coins this run · (\d+) saved$/,(m,a,b)=>`इस दौड़ में ${a} इनामी सिक्के · कुल ${b} जमा`],
+ [/^(\d+) prize coins$/,(m,a)=>`${a} इनामी सिक्के`],
+ [/^Break free to win a prize like the (.+)\. (\d+) coins saved\.$/,(m,a,b)=>`आज़ाद होकर ${hw(a)} जैसा इनाम जीतें! ${b} सिक्के जमा।`],
+ [/^New horn paint unlocked: (.+)$/,(m,a)=>`नया सींग रंग खुला: ${a.split(', ').map(hw).join(', ')}`],
+ [/^([\d,]+) points$/,(m,a)=>`${a} अंक`],
+ [/^(.+) is No\. 1 on this device!( · No\. (\d+) online)?$/,(m,a,b,c)=>`इस डिवाइस पर ${hw(a)} नंबर 1 है!${c?` · ऑनलाइन ${c}वाँ स्थान`:''}`],
+ [/^(.+) ranks No\. (\d+) on this device( · No\. (\d+) online)?$/,(m,a,b,c,d)=>`इस डिवाइस पर ${hw(a)} ${b}वें स्थान पर है${d?` · ऑनलाइन ${d}वाँ स्थान`:''}`],
+ [/^(\d+) m · (\d+) tamers$/,(m,a,b)=>`${a} मी · ${b} वीर`],
+ [/^(.+) is ready at the gate$/,(m,a)=>`${a} वाडीवासल पर तैयार है!`],
+ [/^Horn toss ×(\d+)!$/,(m,a)=>`सींग का वार ×${a}!`],
+ [/^Combo ×(\d+)$/,(m,a)=>`कॉम्बो ×${a}`],
+ [/^Step (\d+) of (\d+)$/,(m,a,b)=>`चरण ${a} / ${b}`],
+ [/^(.+)'s (\w+) from (.+?)(?:, (\d+) years old)?\. Plays like a (\w+)\.$/,(m,o,br,v,age)=>`${o} का ${hw(br)} बैल, ${v} से${age?`, उम्र ${age} वर्ष`:''}। ${hw(br)} की तरह दौड़ता है।`],
+ [/^(.+)'s (\w+)(?:, (\d+) years old)?\. Plays like a (\w+)\.$/,(m,o,br,age)=>`${o} का ${hw(br)} बैल${age?`, उम्र ${age} वर्ष`:''}। ${hw(br)} की तरह दौड़ता है।`]];
 const tw=s=>TA.get(s)||s;
 const TAR=[
  [/^([+−-]\d+) (.+)$/,(m,a,b)=>TA.has(b)?`${a} ${TA.get(b)}`:m],
@@ -1471,11 +1557,12 @@ const TAR=[
  [/^Step (\d+) of (\d+)$/,(m,a,b)=>`படி ${a} / ${b}`],
  [/^(.+)'s (\w+) from (.+?)(?:, (\d+) years old)?\. Plays like a (\w+)\.$/,(m,o,br,v,age)=>`${o} அவர்களின் ${tw(br)} காளை, ${v}${age?`, ${age} வயது`:''}. ${tw(br)} போல் ஓடும்.`],
  [/^(.+)'s (\w+)(?:, (\d+) years old)?\. Plays like a (\w+)\.$/,(m,o,br,age)=>`${o} அவர்களின் ${tw(br)} காளை${age?`, ${age} வயது`:''}. ${tw(br)} போல் ஓடும்.`]];
-function trS(s){const k=s.trim();if(!k||!/[A-Za-z]/.test(k))return null;const v=TA.get(k);if(v!=null)return s.replace(k,v);if(TA.has(s))return TA.get(s);for(const [re,f] of TAR){const m=k.match(re);if(m)return s.replace(k,f(...m));}return null;}
-function trNode(n){if(!n.parentElement||n.parentElement.closest('script,style'))return;const v=trS(n.nodeValue);if(v!=null&&v!==n.nodeValue)n.nodeValue=v;}
+const DICT=LANG==='ta'?TA:LANG==='hi'?HI:null,DICTR=LANG==='ta'?TAR:LANG==='hi'?HIR:null;
+function trS(s){if(!DICT)return null;const k=s.trim();if(!k||!/[A-Za-z]/.test(k))return null;const v=DICT.get(k);if(v!=null)return s.replace(k,v);if(DICT.has(s))return DICT.get(s);for(const [re,f] of DICTR){const m=k.match(re);if(m)return s.replace(k,f(...m));}return null;}
+function trNode(n){if(!n.parentElement||n.parentElement.closest('script,style,.langbar'))return;const v=trS(n.nodeValue);if(v!=null&&v!==n.nodeValue)n.nodeValue=v;}
 function trTree(root){if(root.nodeType===3){trNode(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trNode(n);if(root.querySelectorAll)root.querySelectorAll('[placeholder]').forEach(e=>{const v=trS(e.getAttribute('placeholder'));if(v)e.setAttribute('placeholder',v);});}
-$('langb').textContent=LANG==='ta'?'English':'தமிழ்';$('langb').onclick=()=>{try{localStorage.setItem('kaalai_lang',LANG==='ta'?'en':'ta');}catch(e){}location.reload();};
-if(LANG==='ta'){document.documentElement.lang='ta';trTree(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trTree);}}).observe(document.body,{subtree:true,childList:true,characterData:true});}
+document.querySelectorAll('#langbar .langb').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false');b.onclick=()=>{if(b.dataset.lang===LANG)return;try{localStorage.setItem('kaalai_lang',b.dataset.lang);}catch(e){}location.reload();};});
+if(DICT){document.documentElement.lang=LANG;trTree(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trTree);}}).observe(document.body,{subtree:true,childList:true,characterData:true});}
 
 window.__game={LANG,trS,ptsPop,get net(){return {UID,BACKEND,onState,canPost,n:ONLINE&&ONLINE.length,posting};},say,launch,celebrate,updFireworks,get S(){return S;},begin,pool,update,render,setCam,setBreed,BREEDS};
 }
