@@ -118,17 +118,46 @@ body.cine .lb{height:11vh}
 #bfErr{color:#b3261e;font-weight:700;min-height:1em;grid-column:1/-1;margin:0}
 .fbtns{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.fbtns .play{flex:1;position:static}
 #bfDel{background:#fff;color:#b3261e;border:2px solid #f0c9c5;font-size:14px}
-.btabs{display:flex;gap:6px;margin:8px 0 4px}.btab{flex:1;background:#eef2ee;color:#333;font-size:15px;padding:4px 10px;min-height:42px}.btab[aria-selected=true]{background:var(--g);color:#fff}
-#bnoteB{font-size:12px;color:#555;margin:4px 0}
-#blist{list-style:none;margin:4px 0 8px;padding:0;max-height:min(52vh,460px);overflow:auto}
-#blist li{display:grid;grid-template-columns:30px 14px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px 6px;border-bottom:1px solid #ece8dc}
-#blist li.me{background:#fff4cc;border-radius:8px}#blist li.empty{display:block;text-align:center;color:#666;padding:20px}
-#blist em{font-style:normal;font-weight:800;color:var(--n);text-align:center}#blist i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
-#blist span{min-width:0}#blist b{display:block;color:var(--n);font-size:15px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#blist small{display:block;color:#666;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#blist .bst{white-space:nowrap}#blist strong{color:var(--g);font-size:17px;min-width:52px;text-align:right}
-.pnrow{display:flex;gap:8px;align-items:center;font:700 13px "Baloo 2","Noto Sans Tamil",system-ui;color:var(--n)}.pnrow input{flex:1}
+.playerbar{display:flex;align-items:center;gap:8px;margin:8px 0 4px;padding:6px 10px;background:#f4f7f2;border:1.5px solid #dce6dc;border-radius:12px}
+.playerbar label{font:700 13px "Baloo 2","Noto Sans Devanagari","Noto Sans Tamil",system-ui;color:var(--n);white-space:nowrap}
+.playerbar input{flex:1;min-width:0;font:600 15px "Baloo 2","Noto Sans Devanagari","Noto Sans Tamil",system-ui;padding:6px 10px;border:1.5px solid #cfdcd0;border-radius:9px;background:#fff;color:#16202e;min-height:38px}
+.playerbar input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(19,136,59,.15)}
+.btop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bstatus{font:700 11px "Baloo 2","Noto Sans Devanagari","Noto Sans Tamil",system-ui;padding:3px 10px;border-radius:999px;background:#e6f4e9;color:var(--g);border:1px solid #c3e6cb;white-space:nowrap}
+.bstatus.loc{background:#eef2fa;color:var(--n);border-color:#d2dcf0}
+.btabs{display:flex;gap:6px;margin:10px 0 6px;background:#f0f3ee;padding:4px;border-radius:12px}.btab{flex:1;background:transparent;color:#445;font-size:14px;padding:6px 10px;min-height:38px;border-radius:9px;transition:background .15s,color .15s}.btab[aria-selected=true]{background:var(--g);color:#fff;box-shadow:0 2px 6px rgba(19,136,59,.25)}
+#bnoteB{font-size:12px;color:#556;margin:4px 0 8px}
+#bpodium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px;align-items:end}
+#bpodium:empty{display:none}
+.pod{background:linear-gradient(180deg,#fff,#f8faf6);border:1.5px solid #e2e8de;border-radius:14px;padding:10px 8px;text-align:center;position:relative;box-shadow:0 3px 10px rgba(11,42,111,.06)}
+.pod.p1{background:linear-gradient(180deg,#fffbeb,#fff3c4);border-color:#f0c441;padding:14px 8px 12px;box-shadow:0 6px 16px rgba(202,138,4,.16)}
+.pod.p2{background:linear-gradient(180deg,#f8fafc,#eef2f6);border-color:#cbd5e1}
+.pod.p3{background:linear-gradient(180deg,#fff7ed,#ffedd5);border-color:#fdba74}
+.pod.me{box-shadow:0 0 0 2.5px var(--g)}
+.pod .pm{font-size:22px;line-height:1;margin-bottom:4px}
+.pod.p1 .pm{font-size:26px}
+.pod .pdot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle;border:1px solid rgba(0,0,0,.2)}
+.pod b{display:block;color:var(--n);font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod small{display:block;color:#556;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0 4px}
+.pod strong{display:block;color:var(--g);font-size:18px;font-weight:800;line-height:1.1}
+.pod.p1 strong{font-size:20px;color:#0c6a2c}
+.pod .pmeta{font-size:10.5px;color:#667;margin-top:2px}
+#blist{list-style:none;margin:4px 0 10px;padding:0;max-height:min(42vh,360px);overflow:auto;border:1px solid #e6eae2;border-radius:12px;background:#fff}
+#blist:empty{display:none}
+#blist li{display:grid;grid-template-columns:34px 14px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #f0eee6;transition:background .12s}
+#blist li:last-child{border-bottom:0}
+#blist li:nth-child(even){background:#fafbf8}
+#blist li.me{background:#fff4cc!important;border-left:3px solid var(--g)}
+#blist li.empty{display:block;text-align:center;color:#666;padding:24px 12px;background:#fff}
+#blist em{font-style:normal;font-weight:800;color:var(--n);text-align:center;font-size:13px;background:#eef2fa;border-radius:8px;padding:2px 0}
+#blist i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+#blist span{min-width:0}#blist b{display:block;color:var(--n);font-size:14.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#blist small{display:block;color:#667;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#blist .bst{white-space:nowrap;background:#f3f6f2;padding:2px 7px;border-radius:999px;font-size:11px;color:#445}
+#blist .bwin{display:inline-block;background:#e6f4e9;color:var(--g);font-size:10px;font-weight:800;padding:1px 5px;border-radius:6px;margin-left:4px;vertical-align:middle}
+#blist strong{color:var(--g);font-size:16px;font-weight:800;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.pnrow{display:flex;gap:8px;align-items:center;font:700 13px "Baloo 2","Noto Sans Devanagari","Noto Sans Tamil",system-ui;color:var(--n)}.pnrow input{flex:1}
 #rank{margin:8px 0;padding:8px 12px;border-radius:12px;background:#0b2a6f;color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}#rank b{font-size:22px;color:#ffc928}#rank span{font-size:14px}#rank:empty{display:none}
-@media (max-width:640px){#blist .bst{display:none}#blist li{grid-template-columns:28px 14px minmax(0,1fr) auto}}
+@media (max-width:640px){#blist .bst{display:none}#blist li{grid-template-columns:30px 12px minmax(0,1fr) auto}#bpodium{gap:5px}.pod{padding:8px 5px}.pod.p1{padding:11px 5px 9px}.pod b{font-size:12.5px}.pod strong{font-size:15px}}
 .musrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.mus{font:700 13px "Baloo 2","Noto Sans Tamil",system-ui;background:#f3f6f2;border:2px solid #dfe7df;border-radius:10px;padding:4px 12px;min-height:44px;color:#333}.mus[aria-pressed=true]{border-color:var(--g);background:#e6f4e9;color:var(--g)}#mname{font-size:12px;color:#555;align-self:center}
 #blist .vb{color:#b07a00!important;font-weight:700}
 #claimbox{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff4cc;border:2px solid #ffc928}#claimbox b{display:block;color:var(--n);font-size:16px}#claimbox span{display:block;font-size:13px;margin:2px 0 8px}
@@ -252,6 +281,7 @@ html[lang=ta] #start h1,html[lang=hi] #start h1{font-size:clamp(26px,5.4vw,38px)
     <div class="logo"><img class="clogo" alt="Chimertech Private Limited"><div class="ctag">presents</div></div>
     <h1>Kaalai: <span>Run</span></h1>
     <p class="tagl">You are the bull. Shake off the tamers and run 1000 m to freedom.</p>
+    <div class="playerbar"><label for="pstart">Your name</label><input id="pstart" maxlength="30" autocomplete="name" placeholder="Enter your name"></div>
     <div class="step"><i>1</i><span>Choose your bull</span></div>
     <div class="breeds" id="breeds"></div>
     <div class="lab lab2"><span>Your own bulls</span></div>
@@ -327,12 +357,16 @@ html[lang=ta] #start h1,html[lang=hi] #start h1{font-size:clamp(26px,5.4vw,38px)
 </div>
 <div class="scr" id="board" style="display:none;z-index:20" role="dialog" aria-modal="true" aria-labelledby="bT">
   <div class="card">
-    <div class="logo"><div>🏆 <span id="bT">Bull leaderboard</span><small>Sangam 5 Global Tamil Jallikattu · with Chimertech</small></div></div>
+    <div class="btop">
+      <div class="logo" style="margin:0"><div>🏆 <span id="bT">Bull leaderboard</span><small>Sangam 5 Global Tamil Jallikattu · with Chimertech</small></div></div>
+      <span class="bstatus loc" id="bstatus">Saved locally</span>
+    </div>
     <div class="btabs" role="tablist"><button class="btab" role="tab" data-t="all">Everyone</button><button class="btab" role="tab" data-t="me">This device</button></div>
     <p id="bnoteB"></p>
+    <div id="bpodium"></div>
     <ol id="blist"></ol>
     <div class="pnrow"><label for="pname">Your name (for the four stock breeds)</label></div>
-    <div class="pnrow" style="margin:4px 0 10px"><input id="pname" maxlength="30" autocomplete="off" placeholder="Guest"></div>
+    <div class="pnrow" style="margin:4px 0 10px"><input id="pname" maxlength="30" autocomplete="off" placeholder="Enter your name"></div>
     <p class="sub" style="font-size:12px;margin:0 0 8px">Points: 1 per metre, bonuses for every tamer you beat and prize coin you pick up, minus points each time a tamer grabs you, and 500 plus a speed bonus for breaking free.</p>
     <button class="play" id="bclose" style="position:static">Close</button>
   </div>
@@ -1270,8 +1304,10 @@ function initBullForm(){const f=$('bf');
     setBreed(myBreed(m));$('bnote').textContent=breed.note;renderMyBulls();closeBullForm();flash(`${m.name} is ready at the gate`,'#7dff9b');};}
 // ---- scoring + boards ----
 function runPoints(m,tm,coins,win,t){return Math.round(m+tm*30+coins*5+(win?500+Math.max(0,300-t*3):0));}
-let RUNS=[];try{RUNS=JSON.parse(localStorage.getItem('kaalai_runs')||'[]');if(!Array.isArray(RUNS))RUNS=[];}catch(e){RUNS=[];}
-function bullRow(b,pts,m,tm,win){return {key:b.id,bull:clip(b.name,24),owner:clip(b.custom?b.owner:(playerName()||'Guest'),30),village:clip(b.custom?b.village:'',30),breed:clip((BREEDS.find(x=>x.id===(b.base||b.id))||BREEDS[0]).name,20),fur:hexS(b.fur),pts,m,tm,win:!!win,d:Date.now()};}
+function loadRuns(){try{const a=JSON.parse(localStorage.getItem('kaalai_runs')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+let RUNS=loadRuns();
+window.addEventListener('storage',e=>{if(e.key==='kaalai_runs'){RUNS=loadRuns();renderBoard();}});
+function bullRow(b,pts,m,tm,win){const owner=clip(b.custom?b.owner:(playerName()||'Guest'),30);const key=b.custom?b.id:(b.id+'|'+owner.toLowerCase());return {key,bull:clip(b.name,24),owner,village:clip(b.custom?b.village:'',30),breed:clip((BREEDS.find(x=>x.id===(b.base||b.id))||BREEDS[0]).name,20),fur:hexS(b.fur),pts,m,tm,win:!!win,d:Date.now()};}
 function cleanRow(r){if(!r||typeof r!=='object')return null;const n=(v,max)=>{v=+v;return isFinite(v)?Math.max(0,Math.min(max,Math.round(v))):0;};
   const o={bull:clip(r.bull,24),owner:clip(r.owner,30),village:clip(r.village,30),breed:clip(r.breed,20),fur:/^#[0-9a-f]{6}$/i.test(r.fur)?r.fur:'#888888',pts:n(r.pts,99999),m:n(r.m,LEN),tm:n(r.tm,999),win:r.win===true,d:n(r.d,9e15)};return o.bull?o:null;}
 let DB=null,UID=null,ONLINE=null,onState='loading',canPost=null,boardTab='all',lastRow=null;
@@ -1306,28 +1342,45 @@ async function postOnline(row){await ONLINE_READY;if(!DB||!UID||canPost===false)
     const r=Object.assign({},row);delete r.key;cur[row.key]=r;await ref.set({bulls:cur});posting=false;
     if(postQ){const q=postQ;postQ=null;postOnline(q);}return true;
   }catch(e){console.warn('post fail',e&&e.code,e&&e.message);posting=false;if(e&&(e.code==='invalid_argument'||e.code==='permission-denied'))canPost=false;return false;}}
-function recordRun(row){try{recordStats(row,S.t,S.coins);}catch(e){}RUNS.push(row);RUNS.sort((a,b)=>b.pts-a.pts);RUNS=RUNS.slice(0,40);try{localStorage.setItem('kaalai_runs',JSON.stringify(RUNS));}catch(e){}
+function recordRun(row){try{recordStats(row,S.t,S.coins);}catch(e){}RUNS=loadRuns();RUNS.push(row);RUNS.sort((a,b)=>b.pts-a.pts||b.m-a.m);RUNS=RUNS.slice(0,1000);try{localStorage.setItem('kaalai_runs',JSON.stringify(RUNS));}catch(e){}
   const rk=rankOf(bestPerBull(RUNS),row);lastRow=row;
   const el=$('rank');el.innerHTML='';const b=document.createElement('b');b.textContent=`${row.pts.toLocaleString()} points`;const s=document.createElement('span');s.textContent=rk===1?`${row.bull} is No. 1 on this device!`:`${row.bull} ranks No. ${rk} on this device`;el.append(b,s);
-  postOnline(row).then(ok=>{if(ok===true||ok==='kept'){setTimeout(()=>{if(ONLINE){const r2=rankOf(bestPerBull(ONLINE),ok===true?row:row);if(ok===true&&r2)s.textContent+=` · No. ${r2} online`;}},1200);}});}
-function boardRows(){return bestPerBull(boardTab==='all'&&ONLINE?ONLINE:RUNS).sort((a,b)=>b.pts-a.pts||b.m-a.m).slice(0,25);}
-function renderBoard(){if(!$('board'))return;const list=$('blist'),note=$('bnoteB');
+  postOnline(row).then(ok=>{if(ok===true||ok==='kept'){setTimeout(()=>{if(ONLINE){const r2=rankOf(bestPerBull(ONLINE),row);if(ok===true&&r2)s.textContent+=` · No. ${r2} online`;}},1200);}});}
+function boardRows(){return bestPerBull(boardTab==='all'&&ONLINE?ONLINE:RUNS).sort((a,b)=>b.pts-a.pts||b.m-a.m).slice(0,50);}
+function isMeRow(r){return !!(lastRow&&r.bull===lastRow.bull&&r.owner===lastRow.owner&&r.pts===lastRow.pts);}
+function renderBoard(){if(!$('board'))return;const list=$('blist'),pod=$('bpodium'),note=$('bnoteB'),stEl=$('bstatus');
   document.querySelectorAll('.btab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===boardTab));
-  let msg='';if(boardTab==='all'){msg=onState==='loading'?'Loading the online leaderboard…':onState==='slow'?"The online leaderboard can't be reached right now. Showing this device's runs.":onState==='off'||onState==='err'?(BACKEND==='fb'?"The online leaderboard can't be reached right now. Showing this device's runs.":"The online leaderboard isn't available here (sign in to claude.ai to see it). Showing this device's runs."):canPost===false?'Your runs are kept on this device. Only invited players can post to the online board.':'Best run of every bull, from all players.';}
+  const isOnline=boardTab==='all'&&!!ONLINE&&onState==='ok';
+  if(stEl){stEl.textContent=isOnline?'Online':'Saved locally';stEl.className='bstatus'+(isOnline?'':' loc');}
+  let msg='';if(boardTab==='all'){msg=onState==='loading'?'Loading the online leaderboard…':onState==='slow'?"The online leaderboard can't be reached right now. Showing this device's runs.":onState==='off'||onState==='err'?(BACKEND==='fb'?"The online leaderboard can't be reached right now. Showing this device's runs.":"Best run of each bull saved on this device."):canPost===false?'Your runs are kept on this device. Only invited players can post to the online board.':'Best run of every bull, from all players.';}
   else msg='Best run of each bull played on this device.';note.textContent=msg;
-  const rows=boardRows();list.innerHTML='';
+  const rows=boardRows();list.innerHTML='';if(pod)pod.innerHTML='';
   if(!rows.length){const e=document.createElement('li');e.className='empty';e.textContent='No runs yet. Be the first bull on the board!';list.append(e);return;}
-  rows.forEach((r,i)=>{const li=document.createElement('li');if(lastRow&&r.bull===lastRow.bull&&r.owner===lastRow.owner&&r.pts===lastRow.pts)li.className='me';
-    const rk=document.createElement('em');rk.textContent=i<3?['🥇','🥈','🥉'][i]:String(i+1);
+  const top3=rows.slice(0,3);
+  if(pod&&top3.length){
+    const order=top3.length>=2?[1,0,2].filter(i=>i<top3.length):[0];
+    order.forEach(idx=>{const r=top3[idx];const c=document.createElement('div');c.className='pod p'+(idx+1)+(isMeRow(r)?' me':'');
+      const pm=document.createElement('div');pm.className='pm';pm.textContent=['🥇','🥈','🥉'][idx];
+      const nb=document.createElement('b');const dt=document.createElement('span');dt.className='pdot';dt.style.background=r.fur;nb.append(dt,document.createTextNode(r.bull+(r.win?' ✓':'')));
+      const sm=document.createElement('small');sm.textContent=[r.owner,r.village||r.breed].filter(Boolean).join(' · ');
+      const pt=document.createElement('strong');pt.textContent=r.pts.toLocaleString();
+      const mt=document.createElement('div');mt.className='pmeta';mt.textContent=`${r.m} m · ${r.tm} tamers`;
+      c.append(pm,nb,sm,pt,mt);pod.append(c);});
+  }
+  const rest=rows.slice(3);
+  rest.forEach((r,idx)=>{const i=idx+3;const li=document.createElement('li');if(isMeRow(r))li.className='me';
+    const rk=document.createElement('em');rk.textContent='#'+(i+1);
     const dot=document.createElement('i');dot.style.background=r.fur;
-    const who=document.createElement('span');const nb=document.createElement('b');nb.textContent=r.bull+(r.win?' ✓':'');if(r.win)nb.title='Broke free';const sm=document.createElement('small');sm.textContent=[r.breed,r.owner,r.village].filter(Boolean).join(' · ');who.append(nb,sm);
+    const who=document.createElement('span');const nb=document.createElement('b');nb.textContent=r.bull;if(r.win){const w=document.createElement('span');w.className='bwin';w.textContent='✓ Free';nb.append(w);}const sm=document.createElement('small');sm.textContent=[r.breed,r.owner,r.village].filter(Boolean).join(' · ');who.append(nb,sm);
     const st=document.createElement('small');st.className='bst';st.textContent=`${r.m} m · ${r.tm} tamers`;
     const pt=document.createElement('strong');pt.textContent=r.pts.toLocaleString();
     li.append(rk,dot,who,st,pt);list.append(li);});}
+function setPlayerName(v){const c=clip(v,30);try{localStorage.setItem('kaalai_player',c);}catch(e){}if($('pname')&&$('pname').value!==c)$('pname').value=c;if($('pstart')&&$('pstart').value!==c)$('pstart').value=c;}
 function openBoard(){$('pname').value=playerName();renderBoard();$('board').style.display='flex';setTimeout(()=>$('bclose').focus(),30);}
 function initBoard(){document.querySelectorAll('.btab').forEach(t=>t.onclick=()=>{boardTab=t.dataset.t;renderBoard();});
   $('bclose').onclick=()=>{$('board').style.display='none';};$('lb1').onclick=openBoard;$('lb2').onclick=openBoard;
-  $('pname').onchange=()=>{try{localStorage.setItem('kaalai_player',clip($('pname').value,30));}catch(e){}};}
+  const pn=playerName();if($('pstart')){$('pstart').value=pn;$('pstart').oninput=()=>setPlayerName($('pstart').value);}
+  $('pname').oninput=()=>setPlayerName($('pname').value);}
 function sayMyBull(){if(!breed.custom)return say('start',3);const v=breed.village;
   COM.mybull=[[`${breed.name}! ${breed.owner} அவர்களின் காளை${v?', '+v+'லிருந்து':''}! வாடிவாசல் திறந்தாச்சு, தில் இருந்தா பிடி!`,`${breed.name}! ${breed.owner}'s bull${v?' from '+v:''}! The gate is open. Catch it if you dare!`,`${breed.name}! ${breed.owner} का बैल${v?', '+v+' से':''}! वाडीवासल खुल गया है, हिम्मत है तो पकड़ो!`]];say('mybull',3);}
 
@@ -1344,7 +1397,18 @@ function renderPrizes(){renderBoard();}
 function voucherFor(i){return 0;}
 // usage stats: one document per signed-in player who can save; counts only, no names
 let statQ=Promise.resolve();
-function recordStats(row,secs,coins){statQ=statQ.then(async()=>{await ONLINE_READY;if(!DB||!UID||canPost===false)return;try{const ref=DB.doc('stats/'+UID);const sn=await ref.get();const o=sn.exists?JSON.parse(JSON.stringify(sn.data())):{};
+function recordLocalStats(row,secs,coins){try{
+  const all=JSON.parse(localStorage.getItem('kaalai_stats')||'{}');
+  const who=(row&&row.owner)||playerName()||'Guest';
+  const pid=who.toLowerCase();
+  const o=all[pid]||{id:pid,name:who};
+  const day=new Date();const dk=day.getFullYear()+'-'+String(day.getMonth()+1).padStart(2,'0')+'-'+String(day.getDate()).padStart(2,'0');
+  if(!row){o.starts=(+o.starts||0)+1;o.device=coarse?'phone':'desktop';o.first=+o.first||Date.now();o.last=Date.now();}
+  else{o.name=who;o.starts=+o.starts||0;o.runs=(+o.runs||0)+1;o.wins=(+o.wins||0)+(row.win?1:0);o.metres=(+o.metres||0)+row.m;o.secs=Math.round((+o.secs||0)+secs);o.tamers=(+o.tamers||0)+row.tm;o.coins=(+o.coins||0)+coins;o.best=Math.max(+o.best||0,row.pts);
+    o.breeds=Object.assign({},o.breeds);o.breeds[row.breed]=(+o.breeds[row.breed]||0)+1;o.days=Object.assign({},o.days);o.days[dk]=(+o.days[dk]||0)+1;const ks=Object.keys(o.days).sort();while(ks.length>60)delete o.days[ks.shift()];
+    o.custom=MYB.length;o.device=coarse?'phone':'desktop';o.first=+o.first||Date.now();o.last=Date.now();}
+  all[pid]=o;localStorage.setItem('kaalai_stats',JSON.stringify(all));}catch(e){}}
+function recordStats(row,secs,coins){recordLocalStats(row,secs,coins);statQ=statQ.then(async()=>{await ONLINE_READY;if(!DB||!UID||canPost===false)return;try{const ref=DB.doc('stats/'+UID);const sn=await ref.get();const o=sn.exists?JSON.parse(JSON.stringify(sn.data())):{};
   const day=new Date();const dk=day.getFullYear()+'-'+String(day.getMonth()+1).padStart(2,'0')+'-'+String(day.getDate()).padStart(2,'0');
   if(!row){o.starts=(+o.starts||0)+1;o.device=coarse?'phone':'desktop';o.first=+o.first||Date.now();o.last=Date.now();await ref.set(o);return;}o.starts=+o.starts||0;o.runs=(+o.runs||0)+1;o.wins=(+o.wins||0)+(row.win?1:0);o.metres=(+o.metres||0)+row.m;o.secs=Math.round((+o.secs||0)+secs);o.tamers=(+o.tamers||0)+row.tm;o.coins=(+o.coins||0)+coins;o.best=Math.max(+o.best||0,row.pts);
   o.breeds=Object.assign({},o.breeds);o.breeds[row.breed]=(+o.breeds[row.breed]||0)+1;o.days=Object.assign({},o.days);o.days[dk]=(+o.days[dk]||0)+1;const ks=Object.keys(o.days).sort();while(ks.length>60)delete o.days[ks.shift()];
@@ -1443,7 +1507,7 @@ const TA=new Map(Object.entries({
 'Unbeaten bull':'பிடிபடாத காளை','Bowled over':'வீழ்த்தல்','Fury':'ஆவேசம்','Horn toss':'கொம்பு வீச்சு','Leapt the hay':'வைக்கோல் தாவல்','Rear kick':'பின்னங்கால் உதை','Shaken off':'உதறல்','Side hook':'பக்கக் கொக்கி','Grabbed!':'பிடிபட்டாய்!','Stumbled':'தடுக்கல்','FREE! Freedom bonus':'விடுதலை போனஸ்!',
 "Bull's-eye view":'காளையின் பார்வை','Chase cam':'பின்தொடர் கேமரா','Side tracking cam':'பக்கக் கேமரா','Paused · tap or press P':'இடைநிறுத்தம் · தட்டவும் அல்லது P அழுத்தவும்',
 'Silver lamp':'வெள்ளி விளக்கு','Gold coin':'தங்கக் காசு','Bicycle':'சைக்கிள்','Motorbike':'மோட்டார் பைக்','Car':'கார்','Guest':'விருந்தினர்',
-'e.g. Karuppan':'எ.கா. கருப்பன்','e.g. Murugan':'எ.கா. முருகன்','e.g. Alanganallur':'எ.கா. அலங்காநல்லூர்','🏆 TOP BULL':'🏆 முதன்மைக் காளை'}));
+'e.g. Karuppan':'எ.கா. கருப்பன்','e.g. Murugan':'எ.கா. முருகன்','e.g. Alanganallur':'எ.கா. அலங்காநல்லூர்','🏆 TOP BULL':'🏆 முதன்மைக் காளை','Your name':'உங்கள் பெயர்','Enter your name':'உங்கள் பெயரை உள்ளிடவும்','Online':'ஆன்லைன்','Saved locally':'உள்ளூரில் சேமிப்பு','✓ Free':'✓ விடுதலை','Best run of each bull saved on this device.':'இந்த சாதனத்தில் சேமிக்கப்பட்ட ஒவ்வொரு காளையின் சிறந்த ஓட்டம்.'}));
 const HI=new Map(Object.entries({
 'Arena':'अखाड़ा','You are free!':'आप आज़ाद हैं!','Stamina':'सहनशक्ति',"Tamers' grip":'पकड़ की ताकत','Points':'अंक','SHAKE!':'झटको!','Mash SPACE':'SPACE तेज़ी से दबाएँ','Tap SHAKE fast':'तेज़ी से टैप करें!',
 'Charge':'धावा','Shake':'झटको','Jump':'कूदो','presents':'प्रस्तुत करता है','Kaalai:':'कालई:','Run Free':'आज़ादी की दौड़','Run':'दौड़','You are the bull. Shake off the tamers and run 1000 m to freedom.':'तुम बैल हो! वीरों को झटककर गिराओ और 1000 मी दौड़कर आज़ाद हो जाओ।','⚙ More options':'⚙ और विकल्प','Controls':'नियंत्रण','Start the run':'दौड़ शुरू करें',
@@ -1500,7 +1564,7 @@ const HI=new Map(Object.entries({
 'Unbeaten bull':'अजेय बैल','Bowled over':'धराशायी','Fury':'रौद्र रूप','Horn toss':'सींग का वार','Leapt the hay':'भूसे पर छलांग','Rear kick':'पिछली लात','Shaken off':'झटका','Side hook':'बगल का वार','Grabbed!':'पकड़े गए!','Stumbled':'लड़खड़ाए','FREE! Freedom bonus':'आज़ादी बोनस!',
 "Bull's-eye view":'बैल की नज़र से','Chase cam':'पीछा कैमरा','Side tracking cam':'साइड कैमरा','Paused · tap or press P':'रुका हुआ · टैप करें या P दबाएँ',
 'Silver lamp':'चाँदी का दीया','Gold coin':'सोने का सिक्का','Bicycle':'साइकिल','Motorbike':'मोटरसाइकिल','Car':'कार','Guest':'अतिथि',
-'e.g. Karuppan':'उदा. करुप्पन','e.g. Murugan':'उदा. मुरुगन','e.g. Alanganallur':'उदा. अलंगानल्लूर','🏆 TOP BULL':'🏆 शीर्ष बैल'}));
+'e.g. Karuppan':'उदा. करुप्पन','e.g. Murugan':'उदा. मुरुगन','e.g. Alanganallur':'उदा. अलंगानल्लूर','🏆 TOP BULL':'🏆 शीर्ष बैल','Your name':'आपका नाम','Enter your name':'अपना नाम लिखें','Online':'ऑनलाइन','Saved locally':'लोकल सेव','✓ Free':'✓ आज़ाद','Best run of each bull saved on this device.':'इस डिवाइस पर सहेजे गए हर बैल की सर्वश्रेष्ठ दौड़।'}));
 const hw=s=>HI.get(s)||s;
 const HIR=[
  [/^([+−-]\d+) (.+)$/,(m,a,b)=>HI.has(b)?`${a} ${HI.get(b)}`:m],

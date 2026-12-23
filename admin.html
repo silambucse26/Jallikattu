@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaalai admin dashboard</title>
-<meta name="claude:search" content="Admin dashboard for the Kaalai: Run bull game. Shows player numbers, runs, wins, play time, daily activity, breed popularity and devices, the full bull leaderboard with moderation, gift voucher prize settings and winners' voucher claims. Green and navy Chimertech styling.">
+<title>Kaalai Admin Dashboard</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -12,48 +11,63 @@
 :root{color-scheme:light;--g:#13883b;--gd:#0c6a2c;--n:#0b2a6f;--y:#ffc928;--bg:#f4f6f1;--ink:#16202e;--line:#e2e6dd}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--n);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-header h1{margin:0;font-size:24px;line-height:1.1;flex:1}header h1 small{display:block;font-size:13px;font-weight:500;color:#c9d6ff}
+header{background:linear-gradient(135deg,#0b2a6f,#113b96);color:#fff;padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;box-shadow:0 3px 12px rgba(11,42,111,.18)}
+header h1{margin:0;font-size:24px;line-height:1.1;flex:1}header h1 small{display:block;font-size:13px;font-weight:500;color:#c9d6ff;margin-top:2px}
 header .who{font-size:13px;color:#c9d6ff}
-button,select,input,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:6px 16px;font-weight:700}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.btn{background:var(--g);color:#fff}.btn:hover{background:#17a047}.ghost{background:#fff;color:var(--n);border:2px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.pill.live{background:rgba(19,136,59,.35);border-color:#7dff9b;color:#d8ffe1}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:40px;padding:6px 14px;font-weight:700;transition:background .15s,transform .1s}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{background:var(--g);color:#fff}.btn:hover{background:#17a047}
+.ghost{background:#fff;color:var(--n);border:2px solid var(--line)}.ghost:hover{background:#f7f9f5}
 header .ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-nav{display:flex;gap:6px;padding:10px 20px 0;max-width:1240px;margin:0 auto;overflow-x:auto}
-nav button{background:#e6ebe3;color:var(--ink)}nav button[aria-selected=true]{background:var(--g);color:#fff}
-main{max-width:1240px;margin:0 auto;padding:14px 20px 40px}
-.demo{background:#fff4cc;border:2px solid var(--y);border-radius:12px;padding:8px 14px;margin-bottom:12px;font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.kpis div{background:#fff;border-radius:14px;padding:12px 14px}.kpis b{display:block;font-size:30px;line-height:1.1;color:var(--n)}.kpis span{font-size:13px;color:#566}
+nav{display:flex;gap:8px;padding:12px 20px 0;max-width:1240px;margin:0 auto;overflow-x:auto}
+nav button{background:#e6ebe3;color:var(--ink);padding:8px 18px}nav button[aria-selected=true]{background:var(--g);color:#fff;box-shadow:0 3px 8px rgba(19,136,59,.22)}
+main{max-width:1240px;margin:0 auto;padding:14px 20px 44px}
+.banner{background:#eef4ff;border:1.5px solid #c7d8fa;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;color:var(--n);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid #e8ece4;box-shadow:0 2px 6px rgba(0,0,0,.03)}.kpis b{display:block;font-size:28px;line-height:1.1;color:var(--n)}.kpis span{font-size:13px;color:#566}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
-section.box{background:#fff;border-radius:14px;padding:14px 16px}section.box h2{margin:0 0 8px;font-size:18px;color:var(--n)}
-.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;align-items:center;gap:8px;font-size:13px;margin:4px 0}
-.bar i{display:block;height:14px;background:#eef1ea;border-radius:7px;overflow:hidden}.bar s{display:block;height:100%;background:var(--g);border-radius:7px;text-decoration:none}.bar b{text-align:right;color:var(--n)}
+section.box{background:#fff;border-radius:14px;padding:16px;border:1px solid #e8ece4;box-shadow:0 2px 8px rgba(0,0,0,.03)}section.box h2{margin:0 0 10px;font-size:18px;color:var(--n)}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.bar i{display:block;height:14px;background:#eef1ea;border-radius:7px;overflow:hidden}.bar s{display:block;height:100%;background:linear-gradient(90deg,var(--g),#20b453);border-radius:7px;text-decoration:none}.bar b{text-align:right;color:var(--n)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;align-items:end}
+.podium:empty{display:none}
+.pod{background:#fff;border:1.5px solid #e2e8de;border-radius:16px;padding:14px 12px;text-align:center;box-shadow:0 4px 12px rgba(11,42,111,.05)}
+.pod.p1{background:linear-gradient(180deg,#fffdf2,#fff3c4);border-color:#f0c441;padding:18px 12px 16px;box-shadow:0 6px 18px rgba(202,138,4,.15)}
+.pod.p2{background:linear-gradient(180deg,#fafcff,#eef2f6);border-color:#cbd5e1}
+.pod.p3{background:linear-gradient(180deg,#fff9f2,#ffedd5);border-color:#fdba74}
+.pod .pm{font-size:28px;line-height:1;margin-bottom:4px}
+.pod b{display:block;color:var(--n);font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod small{display:block;color:#556;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0 6px}
+.pod strong{display:block;color:var(--g);font-size:24px;font-weight:800;line-height:1.1}
+.pod .pmeta{font-size:12px;color:#667;margin-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1;min-width:200px;font-size:15px;padding:7px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;min-height:40px}
+.seg{display:inline-flex;background:#e6ebe3;padding:3px;border-radius:10px;gap:3px}.seg button{min-height:34px;padding:4px 12px;font-size:13px;background:transparent;color:#445}.seg button[aria-pressed=true]{background:#fff;color:var(--n);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#566;font-weight:700;border-bottom:2px solid var(--line);padding:6px 8px;white-space:nowrap}td{border-bottom:1px solid var(--line);padding:6px 8px}
-td.num{text-align:right;font-variant-numeric:tabular-nums}tr.win td:first-child{font-weight:800;color:var(--g)}
-.prz{color:#9a6a00;font-weight:800;white-space:nowrap}
-.x{background:#fff;color:#b3261e;border:2px solid #f0c9c5;min-height:36px;padding:2px 10px;font-size:13px}
-form.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px;max-width:820px}
-label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:14px;color:var(--n)}
-input,select,textarea{font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
-textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}
-.msg{min-height:1.2em;font-weight:700;color:var(--g)}.err{color:#b3261e}
-.claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
-.claim{background:#fff;border-radius:14px;padding:12px 14px;border-left:6px solid var(--y)}.claim b{display:block;color:var(--n);font-size:16px}.claim span{display:block;font-size:13px;color:#445;margin-bottom:6px}
-.claim div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px}
-.claim.sent{border-left-color:var(--g)}.claim.no{border-left-color:#ccc;opacity:.8}
-.gate{max-width:460px;margin:60px auto;background:#fff;border-radius:16px;padding:24px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#566;font-weight:700;border-bottom:2px solid var(--line);padding:8px 10px;white-space:nowrap;background:#fafbf8}td{border-bottom:1px solid #eef0ea;padding:9px 10px;vertical-align:middle}
+tbody tr:hover{background:#f8fbf6}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.rk{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;border-radius:8px;font-weight:800;font-size:13px;background:#eef2fa;color:var(--n)}
+.rk.r1{background:#fff3c4;color:#9a6a00}.rk.r2{background:#e2e8f0;color:#334155}.rk.r3{background:#ffedd5;color:#9a3412}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.2)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.tag.free{background:#e6f4e9;color:var(--g)}.tag.caught{background:#f3f4f6;color:#556}
+.pts{font-weight:800;color:var(--g);font-size:16px}
+.x{background:#fff;color:#b3261e;border:1.5px solid #f0c9c5;min-height:32px;padding:2px 10px;font-size:12.5px}
+.x:hover{background:#fff5f5}
+.gate{max-width:460px;margin:60px auto;background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .gate h2{color:var(--n);margin-top:0}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .muted{color:#667;font-size:13px}
-@media(max-width:600px){.claim div{grid-template-columns:1fr}.bar{grid-template-columns:70px minmax(0,1fr) 40px}}
+@media(max-width:680px){.podium{grid-template-columns:1fr}.bar{grid-template-columns:70px minmax(0,1fr) 40px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Kaalai admin dashboard<small>Sangam 5 Global Tamil Jallikattu · Chimertech</small></h1>
+  <h1>Kaalai Admin Dashboard<small>Sangam 5 Global Tamil Jallikattu · Chimertech</small></h1>
+  <span class="pill" id="modePill">Local Storage</span>
   <span class="who" id="who"></span>
   <button class="ghost" id="signout" hidden>Sign out</button>
 </header>
@@ -64,42 +78,43 @@ textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}
 </div>
 <div id="app" hidden>
   <nav role="tablist">
-    <button role="tab" data-t="ov" aria-selected="true">Overview</button>
-    <button role="tab" data-t="lb">Leaderboard</button>
-    <button role="tab" data-t="cl">Voucher claims</button>
-    <button role="tab" data-t="pz">Prize settings</button>
+    <button role="tab" data-t="lb" aria-selected="true">🏆 Leaderboard</button>
+    <button role="tab" data-t="ov">📊 Overview &amp; Stats</button>
   </nav>
   <main>
-    <div class="demo" id="demo" hidden>Sample data. Connect your Firebase project (see the setup guide) to see real players.</div>
-    <div id="t-ov">
+    <div class="banner" id="localBanner" hidden>
+      <span>Showing <strong>real saved scores</strong> from this browser (auto-updates live as games finish). Connect Firebase in <code>config.js</code> to sync players across all devices.</span>
+      <button class="ghost" id="refreshBtn" style="min-height:34px;padding:4px 12px;font-size:13px">Refresh</button>
+    </div>
+
+    <div id="t-lb">
+      <div class="podium" id="podium"></div>
+      <div class="tools">
+        <input type="search" id="search" placeholder="Search player, bull, village or breed…">
+        <div class="seg" role="group" aria-label="View mode">
+          <button id="vBest" aria-pressed="true">Best per player</button>
+          <button id="vAll" aria-pressed="false">All runs</button>
+        </div>
+        <button class="btn" id="csv">Export CSV</button>
+        <span class="muted" id="lbn"></span>
+      </div>
+      <section class="box scroll">
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Bull</th><th>Player</th><th>Village</th><th>Breed</th><th style="text-align:right">Points</th><th style="text-align:right">Distance</th><th style="text-align:right">Tamers</th><th>Result</th><th>Played</th><th></th></tr>
+          </thead>
+          <tbody id="lb"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <div id="t-ov" hidden>
       <div class="kpis" id="kpis"></div>
       <div class="grid">
         <section class="box"><h2>Runs per day (last 14 days)</h2><div id="days"></div></section>
         <section class="box"><h2>Breeds played</h2><div id="breeds"></div></section>
-        <section class="box"><h2>Devices</h2><div id="devs"></div><p class="muted">Stats count every player who finished at least one run. Players are anonymous; only voucher claimants leave contact details.</p></section>
+        <section class="box"><h2>Devices</h2><div id="devs"></div><p class="muted">Counts players who started or finished a run.</p></section>
       </div>
-    </div>
-    <div id="t-lb" hidden>
-      <div class="tools"><button class="btn" id="csv">Copy leaderboard and claims (CSV)</button><span class="muted" id="lbn"></span></div>
-      <section class="box scroll"><table><thead><tr><th>#</th><th>Bull</th><th>Owner</th><th>Village</th><th>Breed</th><th>Points</th><th>Distance</th><th>Tamers</th><th>Prize</th><th></th></tr></thead><tbody id="lb"></tbody></table></section>
-      <p class="muted">Scores are sent from players' browsers, so check the top runs look believable before sending vouchers. Remove an entry to take it off the board.</p>
-    </div>
-    <div id="t-cl" hidden>
-      <p class="muted">Players in the prize places can leave contact details. Set each claim's status as you go; the note is only seen by admins.</p>
-      <div class="claims" id="claims"></div>
-    </div>
-    <div id="t-pz" hidden>
-      <section class="box">
-        <h2>Prizes shown to players</h2>
-        <form class="pf" id="pf" novalidate>
-          <label class="full">Prize name<input name="title" maxlength="60"></label>
-          <label>Voucher amounts, 1st place first<input name="amts" placeholder="10000, 5000, 1000" inputmode="numeric"></label>
-          <label>Currency symbol<input name="cur" maxlength="4"></label>
-          <label>Contest closes on<input name="close" type="date"></label>
-          <label class="full">Rules shown in the leaderboard<textarea name="rules" maxlength="400"></textarea></label>
-          <div class="full"><button class="btn" type="submit">Save prizes</button> <span class="msg" id="pmsg" role="status"></span></div>
-        </form>
-      </section>
     </div>
   </main>
 </div>
@@ -108,79 +123,224 @@ textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}
 const $=id=>document.getElementById(id);
 const clip=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f]/g,'').trim().slice(0,n);
 const N=v=>Math.max(0,+v||0);
-const PRIZE_DEF={title:'Chimertech gift vouchers',cur:'₹',amounts:[10000,5000,1000],close:'2027-01-08',rules:'Top bulls on the online leaderboard when the contest closes win a voucher. Winners are confirmed by Chimertech.'};
-let DB=null,demo=false,PRIZE=Object.assign({},PRIZE_DEF),BOARD=[],STATS=null,CLAIMS=null,STATUS={},tab='ov';
-const money=n=>PRIZE.cur+Number(n).toLocaleString('en-IN');
-const voucher=i=>i<PRIZE.amounts.length?PRIZE.amounts[i]:0;
-function cleanPrize(v){if(!v)return Object.assign({},PRIZE_DEF);const a=Array.isArray(v.amounts)?v.amounts.map(x=>Math.round(+x)||0).filter(x=>x>0).slice(0,10):[];return {title:clip(v.title,60)||PRIZE_DEF.title,cur:clip(v.cur,4)||'₹',amounts:a.length?a:PRIZE_DEF.amounts,close:/^\d{4}-\d{2}-\d{2}$/.test(v.close)?v.close:PRIZE_DEF.close,rules:clip(v.rules,400)};}
-function cleanRow(r){if(!r||typeof r!=='object')return null;const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0));const o={bull:clip(r.bull,24),owner:clip(r.owner,30),village:clip(r.village,30),breed:clip(r.breed,20),pts:n(r.pts,99999),m:n(r.m,1000),tm:n(r.tm,999),win:r.win===true,d:n(r.d,9e15)};return o.bull?o:null;}
-function flatten(docs){const rows=[];docs.forEach(d=>{const bs=(d.data()||{}).bulls;if(bs&&typeof bs==='object')for(const k in bs){const r=cleanRow(bs[k]);if(r){r.doc=d.id;r.key=k;rows.push(r);}}});return rows;}
-function ranked(){return BOARD.slice().sort((a,b)=>b.pts-a.pts||b.m-a.m);}
-function dayKey(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
-function bars(el,pairs){el.innerHTML='';if(!pairs.length||!pairs.some(p=>p[1])){el.textContent='No data yet.';return;}const mx=Math.max(1,...pairs.map(p=>p[1]));
-  pairs.forEach(([k,v])=>{const r=document.createElement('div');r.className='bar';const l=document.createElement('span');l.textContent=k;const t=document.createElement('i');const f=document.createElement('s');f.style.width=(v/mx*100)+'%';t.append(f);const n=document.createElement('b');n.textContent=v.toLocaleString('en-IN');r.append(l,t,n);el.append(r);});}
-function render(){
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));['ov','lb','cl','pz'].forEach(t=>$('t-'+t).hidden=t!==tab);
-  const st=STATS||[],sum=k=>st.reduce((a,o)=>a+N(o[k]),0),runs=sum('runs'),wins=sum('wins'),secs=sum('secs'),now=Date.now();
-  const k=[['Players',st.length],['Active in last 7 days',st.filter(o=>now-N(o.last)<7*864e5).length],['Games started',sum('starts')||runs],['Runs finished',runs],['Broke free',runs?wins+' ('+Math.round(wins/runs*100)+'%)':'0'],['Total play time',secs>=3600?(secs/3600).toFixed(1)+' h':Math.round(secs/60)+' min'],['Average distance',runs?Math.round(sum('metres')/runs)+' m':'–'],['Own bulls added',sum('custom')],['Bulls on leaderboard',BOARD.length],['Voucher claims',(CLAIMS||[]).length]];
-  $('kpis').innerHTML='';k.forEach(([a,b])=>{const d=document.createElement('div');const v=document.createElement('b');v.textContent=typeof b==='number'?b.toLocaleString('en-IN'):b;const l=document.createElement('span');l.textContent=a;d.append(v,l);$('kpis').append(d);});
-  const days={};st.forEach(o=>{for(const d in (o.days||{}))days[d]=(days[d]||0)+N(o.days[d]);});const dl=[];for(let i=13;i>=0;i--){const t=new Date(now-i*864e5);dl.push([t.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),days[dayKey(t)]||0]);}bars($('days'),dl);
-  const br={};st.forEach(o=>{for(const b in (o.breeds||{})){const kk=clip(b,20);br[kk]=(br[kk]||0)+N(o.breeds[b]);}});bars($('breeds'),Object.entries(br).sort((a,b)=>b[1]-a[1]).slice(0,12));
-  const dv={Phone:0,Desktop:0};st.forEach(o=>{dv[o.device==='phone'?'Phone':'Desktop']++;});bars($('devs'),Object.entries(dv));
-  const rows=ranked(),lb=$('lb');lb.innerHTML='';$('lbn').textContent=rows.length+' bulls';
-  rows.slice(0,300).forEach((r,i)=>{const tr=document.createElement('tr');if(r.win)tr.className='win';
-    [[i+1],[r.bull],[r.owner],[r.village],[r.breed],[r.pts.toLocaleString('en-IN'),'num'],[r.m+' m','num'],[r.tm,'num'],[voucher(i)?money(voucher(i)):'','prz']].forEach(([v,c])=>{const td=document.createElement('td');td.textContent=v;if(c)td.className=c;tr.append(td);});
-    const td=document.createElement('td');const x=document.createElement('button');x.className='x';x.textContent='Remove';x.setAttribute('aria-label','Remove '+r.bull);x.onclick=()=>removeRow(r,x);td.append(x);tr.append(td);lb.append(tr);});
-  if(!rows.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=10;td.textContent='No runs on the leaderboard yet.';tr.append(td);lb.append(tr);}
-  const cl=$('claims');cl.innerHTML='';const cs=(CLAIMS||[]).slice().sort((a,b)=>N(a.rank)-N(b.rank));
-  if(!cs.length){const p=document.createElement('p');p.textContent=CLAIMS===null?'Loading…':'No claims yet.';cl.append(p);}
-  cs.forEach(c=>{const s=STATUS[c.id]||{};const card=document.createElement('div');card.className='claim'+(s.s==='Voucher sent'?' sent':s.s==='Not eligible'?' no':'');
-    const live=rows.findIndex(r=>r.doc===c.id);const b=document.createElement('b');b.textContent=clip(c.name,40)+' · '+(clip(c.bull,24)||'bull');
-    const sp=document.createElement('span');sp.textContent=[clip(c.contact,60),clip(c.city,40),'rank now '+(live<0?'–':live+1)+(live>=0&&voucher(live)?' ('+money(voucher(live))+')':''),'claimed '+new Date(N(c.d)).toLocaleDateString('en-GB')].filter(Boolean).join(' · ');
-    const sel=document.createElement('select');sel.setAttribute('aria-label','Status for '+clip(c.name,40));['Pending','Contacted','Voucher sent','Not eligible'].forEach(o=>{const op=document.createElement('option');op.textContent=o;sel.append(op);});sel.value=s.s||'Pending';
-    const note=document.createElement('input');note.maxLength=80;note.placeholder='Voucher code or note';note.value=s.n||'';note.setAttribute('aria-label','Note for '+clip(c.name,40));
-    const save=()=>saveStatus(c.id,sel.value,clip(note.value,80));sel.onchange=save;note.onchange=save;const d=document.createElement('div');d.append(sel,note);card.append(b,sp,d);cl.append(card);});
-  const f=$('pf');if(!f.contains(document.activeElement)){f.title.value=PRIZE.title;f.amts.value=PRIZE.amounts.join(', ');f.cur.value=PRIZE.cur;f.close.value=PRIZE.close;f.rules.value=PRIZE.rules;}
+let DB=null,localMode=false,BOARD=[],ALL_RUNS=[],STATS=[],tab='lb',viewMode='best',query='';
+
+function cleanRow(r){
+  if(!r||typeof r!=='object')return null;
+  const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0));
+  const o={
+    key:clip(r.key,60),
+    bull:clip(r.bull,24),
+    owner:clip(r.owner||'Guest',30),
+    village:clip(r.village,30),
+    breed:clip(r.breed,20),
+    fur:/^#[0-9a-f]{6}$/i.test(r.fur)?r.fur:'#13883b',
+    pts:n(r.pts,99999),
+    m:n(r.m,1000),
+    tm:n(r.tm,999),
+    win:r.win===true,
+    d:n(r.d,9e15)
+  };
+  return o.bull?o:null;
 }
-let stQ=Promise.resolve();
-function saveStatus(id,s,n){STATUS[id]={s,n};render();if(demo)return;stQ=stQ.then(()=>DB.doc('admin/status').set(JSON.parse(JSON.stringify(STATUS)))).catch(()=>alertMsg("Couldn't save the status."));}
-function alertMsg(t){$('pmsg').textContent=t;}
-async function removeRow(r,btn){if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Sure?';setTimeout(()=>{btn.dataset.sure='';btn.textContent='Remove';},3000);return;}
-  if(demo){BOARD=BOARD.filter(x=>x!==r);render();return;}
-  try{btn.disabled=true;const ref=DB.doc('board/'+r.doc);const sn=await ref.get();const bs=Object.assign({},(sn.data()||{}).bulls);delete bs[r.key];await ref.set({bulls:bs});}catch(e){btn.disabled=false;btn.textContent='Failed';}}
-$('csv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=ranked();
-  const L=[['Rank','Bull','Owner','Village','Breed','Points','Metres','Tamers','Broke free','Prize'].map(q).join(',')].concat(rows.map((r,i)=>[i+1,r.bull,r.owner,r.village,r.breed,r.pts,r.m,r.tm,r.win?'yes':'no',voucher(i)||''].map(q).join(',')));
-  if((CLAIMS||[]).length){L.push('',q('Claims'),['Name','Contact','City','Bull','Status','Note'].map(q).join(','));CLAIMS.forEach(c=>{const s=STATUS[c.id]||{};L.push([c.name,c.contact,c.city,c.bull,s.s||'Pending',s.n||''].map(v=>q(clip(v,80))).join(','));});}
-  navigator.clipboard.writeText(L.join('\n')).then(()=>{$('csv').textContent='Copied. Paste into Excel or Sheets';setTimeout(()=>$('csv').textContent='Copy leaderboard and claims (CSV)',2500);},()=>{$('csv').textContent="Couldn't copy";});};
-$('pf').onsubmit=async e=>{e.preventDefault();const f=$('pf');const amts=f.amts.value.split(/[,\s]+/).map(x=>Math.round(+x.replace(/[^\d.]/g,''))).filter(x=>x>0);
-  $('pmsg').className='msg';if(!amts.length){$('pmsg').className='msg err';$('pmsg').textContent='Add at least one amount.';return;}if(!f.close.value){$('pmsg').className='msg err';$('pmsg').textContent='Pick a closing date.';return;}
-  const v=cleanPrize({title:f.title.value,amounts:amts,cur:f.cur.value,close:f.close.value,rules:f.rules.value});
-  if(demo){PRIZE=v;$('pmsg').textContent='Saved (sample mode, nothing stored).';render();return;}
-  try{await DB.doc('config/prizes').set(v);$('pmsg').textContent='Saved. Players see the new prizes straight away.';}catch(err){$('pmsg').className='msg err';$('pmsg').textContent="Couldn't save: "+(err.code||'error');}};
+
+function bestPerKey(rows){
+  const map={};
+  rows.forEach(r=>{
+    const k=r.key||(r.bull+'|'+r.owner.toLowerCase());
+    if(!map[k]||r.pts>map[k].pts||(r.pts===map[k].pts&&r.m>map[k].m))map[k]=r;
+  });
+  return Object.values(map);
+}
+
+function flatten(docs){
+  const rows=[];
+  docs.forEach(d=>{
+    const bs=(d.data()||{}).bulls;
+    if(bs&&typeof bs==='object')for(const k in bs){
+      const r=cleanRow(bs[k]);
+      if(r){r.doc=d.id;r.key=k;rows.push(r);}
+    }
+  });
+  return rows;
+}
+
+function dayKey(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+function fmtDate(ms){if(!ms)return '–';const d=new Date(ms);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+
+function bars(el,pairs){
+  el.innerHTML='';
+  if(!pairs.length||!pairs.some(p=>p[1])){el.innerHTML='<span class="muted">No data yet. Play a run in the game to see stats here.</span>';return;}
+  const mx=Math.max(1,...pairs.map(p=>p[1]));
+  pairs.forEach(([k,v])=>{
+    const r=document.createElement('div');r.className='bar';
+    const l=document.createElement('span');l.textContent=k;
+    const t=document.createElement('i');const f=document.createElement('s');f.style.width=(v/mx*100)+'%';t.append(f);
+    const n=document.createElement('b');n.textContent=v.toLocaleString('en-IN');
+    r.append(l,t,n);el.append(r);
+  });
+}
+
+function activeRows(){
+  const src=(viewMode==='all'&&localMode)?ALL_RUNS:BOARD;
+  const sorted=src.slice().sort((a,b)=>b.pts-a.pts||b.m-a.m||b.d-a.d);
+  if(!query)return sorted;
+  const q=query.toLowerCase();
+  return sorted.filter(r=>[r.bull,r.owner,r.village,r.breed].some(v=>String(v||'').toLowerCase().includes(q)));
+}
+
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  ['lb','ov'].forEach(t=>$('t-'+t).hidden=t!==tab);
+  $('vBest').setAttribute('aria-pressed',viewMode==='best');
+  $('vAll').setAttribute('aria-pressed',viewMode==='all');
+  $('vAll').hidden=!localMode;
+
+  const rows=activeRows();
+  $('lbn').textContent=rows.length+(rows.length===1?' entry':' entries');
+
+  // Top 3 podium (unfiltered best board)
+  const pod=$('podium');pod.innerHTML='';
+  const top3=BOARD.slice().sort((a,b)=>b.pts-a.pts||b.m-a.m).slice(0,3);
+  if(top3.length){
+    const order=top3.length>=2?[1,0,2].filter(i=>i<top3.length):[0];
+    order.forEach(idx=>{
+      const r=top3[idx];
+      const c=document.createElement('div');c.className='pod p'+(idx+1);
+      const pm=document.createElement('div');pm.className='pm';pm.textContent=['🥇','🥈','🥉'][idx];
+      const b=document.createElement('b');b.textContent=r.bull;
+      const sm=document.createElement('small');sm.textContent=[r.owner,r.village||r.breed].filter(Boolean).join(' · ');
+      const pt=document.createElement('strong');pt.textContent=r.pts.toLocaleString('en-IN')+' pts';
+      const mt=document.createElement('div');mt.className='pmeta';mt.textContent=`${r.m} m · ${r.tm} tamers${r.win?' · ✓ Free':''}`;
+      c.append(pm,b,sm,pt,mt);pod.append(c);
+    });
+  }
+
+  // Table
+  const lb=$('lb');lb.innerHTML='';
+  if(!rows.length){
+    const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=11;td.className='muted';td.style.textAlign='center';td.style.padding='28px';
+    td.textContent=query?'No matching entries found.':'No scores saved yet. Play a game at index.html and scores will appear here automatically.';
+    tr.append(td);lb.append(tr);
+  }else{
+    rows.slice(0,300).forEach((r,i)=>{
+      const tr=document.createElement('tr');
+      const tdR=document.createElement('td');const rk=document.createElement('span');rk.className='rk'+(i<3?' r'+(i+1):'');rk.textContent=i<3?['🥇','🥈','🥉'][i]:'#'+(i+1);tdR.append(rk);tr.append(tdR);
+      const tdB=document.createElement('td');const dt=document.createElement('span');dt.className='dot';dt.style.background=r.fur;tdB.append(dt,document.createTextNode(r.bull));tdB.style.fontWeight='700';tr.append(tdB);
+      [r.owner||'Guest',r.village||'–',r.breed||'–'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});
+      const tdP=document.createElement('td');tdP.className='num pts';tdP.textContent=r.pts.toLocaleString('en-IN');tr.append(tdP);
+      const tdM=document.createElement('td');tdM.className='num';tdM.textContent=r.m+' m';tr.append(tdM);
+      const tdT=document.createElement('td');tdT.className='num';tdT.textContent=r.tm;tr.append(tdT);
+      const tdW=document.createElement('td');const tg=document.createElement('span');tg.className='tag '+(r.win?'free':'caught');tg.textContent=r.win?'✓ Broke free':'Caught';tdW.append(tg);tr.append(tdW);
+      const tdD=document.createElement('td');tdD.className='muted';tdD.textContent=fmtDate(r.d);tr.append(tdD);
+      const tdX=document.createElement('td');const x=document.createElement('button');x.className='x';x.textContent='Remove';x.onclick=()=>removeRow(r,x);tdX.append(x);tr.append(tdX);
+      lb.append(tr);
+    });
+  }
+
+  // Overview KPIs & Charts
+  const st=STATS||[],sum=k=>st.reduce((a,o)=>a+N(o[k]),0);
+  const runs=sum('runs')||ALL_RUNS.length,wins=sum('wins')||ALL_RUNS.filter(r=>r.win).length,secs=sum('secs'),now=Date.now();
+  const topPts=BOARD.length?Math.max(...BOARD.map(r=>r.pts)):0;
+  const k=[
+    ['Players',st.length||new Set(BOARD.map(r=>r.owner)).size],
+    ['Top score',topPts.toLocaleString('en-IN')],
+    ['Games started',sum('starts')||runs],
+    ['Runs finished',runs],
+    ['Broke free',runs?wins+' ('+Math.round(wins/runs*100)+'%)':'0'],
+    ['Total play time',secs>=3600?(secs/3600).toFixed(1)+' h':Math.round(secs/60)+' min'],
+    ['Average distance',runs?Math.round((sum('metres')||ALL_RUNS.reduce((a,r)=>a+r.m,0))/runs)+' m':'–'],
+    ['Bulls on board',BOARD.length]
+  ];
+  $('kpis').innerHTML='';
+  k.forEach(([a,b])=>{const d=document.createElement('div');const v=document.createElement('b');v.textContent=typeof b==='number'?b.toLocaleString('en-IN'):b;const l=document.createElement('span');l.textContent=a;d.append(v,l);$('kpis').append(d);});
+  const days={};st.forEach(o=>{for(const d in (o.days||{}))days[d]=(days[d]||0)+N(o.days[d]);});
+  if(!Object.keys(days).length)ALL_RUNS.forEach(r=>{if(r.d){const dk=dayKey(new Date(r.d));days[dk]=(days[dk]||0)+1;}});
+  const dl=[];for(let i=13;i>=0;i--){const t=new Date(now-i*864e5);dl.push([t.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),days[dayKey(t)]||0]);}
+  bars($('days'),dl);
+  const br={};st.forEach(o=>{for(const b in (o.breeds||{})){const kk=clip(b,20);br[kk]=(br[kk]||0)+N(o.breeds[b]);}});
+  if(!Object.keys(br).length)ALL_RUNS.forEach(r=>{if(r.breed)br[r.breed]=(br[r.breed]||0)+1;});
+  bars($('breeds'),Object.entries(br).sort((a,b)=>b[1]-a[1]).slice(0,12));
+  const dv={Phone:0,Desktop:0};st.forEach(o=>{dv[o.device==='phone'?'Phone':'Desktop']++;});
+  bars($('devs'),Object.entries(dv));
+}
+
+async function removeRow(r,btn){
+  if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Sure?';setTimeout(()=>{btn.dataset.sure='';btn.textContent='Remove';},3000);return;}
+  if(localMode){
+    try{
+      const raw=JSON.parse(localStorage.getItem('kaalai_runs')||'[]');
+      const next=raw.filter(x=>!(x.bull===r.bull&&x.owner===r.owner&&x.pts===r.pts&&x.d===r.d));
+      localStorage.setItem('kaalai_runs',JSON.stringify(next));
+      loadLocal();
+    }catch(e){}
+    return;
+  }
+  try{btn.disabled=true;const ref=DB.doc('board/'+r.doc);const sn=await ref.get();const bs=Object.assign({},(sn.data()||{}).bulls);delete bs[r.key];await ref.set({bulls:bs});}
+  catch(e){btn.disabled=false;btn.textContent='Failed';}
+}
+
+$('csv').onclick=()=>{
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows=activeRows();
+  const L=[['Rank','Bull','Player','Village','Breed','Points','Metres','Tamers','Broke free','Played'].map(q).join(',')]
+    .concat(rows.map((r,i)=>[i+1,r.bull,r.owner,r.village,r.breed,r.pts,r.m,r.tm,r.win?'yes':'no',r.d?new Date(r.d).toISOString():''].map(q).join(',')));
+  const blob=new Blob([L.join('\n')],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kaalai-leaderboard.csv';a.click();URL.revokeObjectURL(a.href);
+};
+
+$('search').oninput=()=>{query=$('search').value.trim();render();};
+$('vBest').onclick=()=>{viewMode='best';render();};
+$('vAll').onclick=()=>{viewMode='all';render();};
+$('refreshBtn').onclick=loadLocal;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
-function startData(){
-  DB.collection('board').onSnapshot(s=>{BOARD=flatten(s.docs);render();},()=>{});
+
+function loadLocal(){
+  localMode=true;
+  $('localBanner').hidden=false;
+  $('modePill').textContent='Local Storage · Live';
+  $('modePill').className='pill live';
+  let rawRuns=[];
+  try{rawRuns=JSON.parse(localStorage.getItem('kaalai_runs')||'[]');if(!Array.isArray(rawRuns))rawRuns=[];}catch(e){rawRuns=[];}
+  ALL_RUNS=rawRuns.map(cleanRow).filter(Boolean);
+  BOARD=bestPerKey(ALL_RUNS);
+  let rawStats={};
+  try{rawStats=JSON.parse(localStorage.getItem('kaalai_stats')||'{}');}catch(e){rawStats={};}
+  STATS=Object.values(rawStats).filter(o=>o&&typeof o==='object');
+  $('app').hidden=false;
+  render();
+}
+
+function startFirebaseData(){
+  localMode=false;
+  $('localBanner').hidden=true;
+  $('modePill').textContent='Firebase · Live';
+  $('modePill').className='pill live';
+  DB.collection('board').onSnapshot(s=>{BOARD=flatten(s.docs);ALL_RUNS=BOARD;render();},()=>{});
   DB.collection('stats').onSnapshot(s=>{STATS=s.docs.map(d=>Object.assign({id:d.id},d.data()));render();},()=>{STATS=[];render();});
-  DB.collection('claims').onSnapshot(s=>{CLAIMS=s.docs.map(d=>Object.assign({id:d.id},d.data()));render();},()=>{CLAIMS=[];render();});
-  DB.doc('admin/status').onSnapshot(s=>{STATUS=s.exists?JSON.parse(JSON.stringify(s.data())):{};render();},()=>{});
-  DB.doc('config/prizes').onSnapshot(s=>{PRIZE=s.exists?cleanPrize(s.data()):Object.assign({},PRIZE_DEF);render();},()=>{});}
-function sample(){demo=true;$('demo').hidden=false;const br=['Kangayam','Pulikulam','Umblachery','Bargur'],names=[['Karuppan','Murugan','Alanganallur'],['Vellaiyan','Selvi','Palamedu'],['Komban','Raja','Avaniyapuram'],['Sivappu','Karthik','Pudukkottai'],['Marudhu','Anbu','Melur'],['Kaari','Divya','Tiruchi']];
-  BOARD=names.map((n,i)=>({bull:n[0],owner:n[1],village:n[2],breed:br[i%4],pts:2100-i*260,m:600-i*40,tm:9-i,win:i<3,doc:'d'+i,key:'k'}));
-  const now=Date.now();STATS=Array.from({length:42},(_,i)=>{const days={};for(let d=0;d<14;d++)if((i+d)%3===0)days[dayKey(new Date(now-d*864e5))]=1+((i*d)%4);const r=Object.values(days).reduce((a,b)=>a+b,0);return {runs:r,starts:r+2,wins:Math.floor(r/3),secs:r*48,metres:r*310,custom:i%5===0?1:0,device:i%3?'phone':'desktop',last:now-(i%10)*864e5,breeds:{[br[i%4]]:r},days};});
-  CLAIMS=[{id:'d0',name:'Murugan',contact:'98xxxxxx10',city:'Madurai',bull:'Karuppan',rank:1,d:now-864e5},{id:'d1',name:'Selvi',contact:'selvi@example.com',city:'Palamedu',bull:'Vellaiyan',rank:2,d:now-2*864e5}];
-  STATUS={d0:{s:'Contacted',n:''}};$('app').hidden=false;render();}
+}
+
 async function boot(){
   try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src='config.js';s.onload=res;s.onerror=rej;document.head.append(s);});}catch(e){}
-  const cfg=window.KAALAI_FIREBASE;if(!cfg||location.search.includes('demo')){sample();return;}
+  const cfg=window.KAALAI_FIREBASE;
+  if(!cfg){
+    loadLocal();
+    window.addEventListener('storage',e=>{if(e.key==='kaalai_runs'||e.key==='kaalai_stats')loadLocal();});
+    return;
+  }
   for(const f of['app','auth','firestore'])await new Promise((res,rej)=>{const s=document.createElement('script');s.src='lib/firebase-'+f+'-compat.js';s.onload=res;s.onerror=rej;document.head.append(s);});
-  firebase.initializeApp(cfg);const auth=firebase.auth();DB=firebase.firestore();const em=window.KAALAI_EMULATOR;if(em){auth.useEmulator('http://'+em.auth);const [h,p]=em.firestore.split(':');DB.useEmulator(h,+p);}
+  firebase.initializeApp(cfg);const auth=firebase.auth();DB=firebase.firestore();
+  const em=window.KAALAI_EMULATOR;if(em){auth.useEmulator('http://'+em.auth);const [h,p]=em.firestore.split(':');DB.useEmulator(h,+p);}
   $('signin').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{$('gateMsg').textContent="Sign-in didn't work: "+(e.code||e.message);});
   $('signout').onclick=()=>auth.signOut();
-  auth.onAuthStateChanged(async u=>{if(!u||u.isAnonymous||!u.email){$('gate').hidden=false;$('app').hidden=true;$('signout').hidden=!u;$('who').textContent='';return;}
+  auth.onAuthStateChanged(async u=>{
+    if(!u||u.isAnonymous||!u.email){$('gate').hidden=false;$('app').hidden=true;$('signout').hidden=!u;$('who').textContent='';return;}
     $('who').textContent=u.email;$('signout').hidden=false;
     let ok=false;try{ok=(await DB.doc('admins/'+u.email.toLowerCase()).get()).exists;}catch(e){ok=false;}
-    if(!ok){$('gate').hidden=false;$('app').hidden=true;$('gateMsg').textContent=u.email+' is not an admin. Ask the owner to add it in Firebase (see the setup guide).';$('signin').textContent='Use another account';return;}
-    $('gate').hidden=true;$('app').hidden=false;startData();render();});}
+    if(!ok){$('gate').hidden=false;$('app').hidden=true;$('gateMsg').textContent=u.email+' is not an admin. Add it in Firestore admins collection.';$('signin').textContent='Use another account';return;}
+    $('gate').hidden=true;$('app').hidden=false;startFirebaseData();render();
+  });
+}
 boot();
 }
 </script>
